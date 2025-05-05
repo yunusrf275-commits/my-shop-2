@@ -1,0 +1,183 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">{{ product_det.name }}</h1>
+
+    {# Проверка наличия изображений #}
+    {% with main_image=product_det.image additional_images=product_det.images.all %}
+    {% if main_image or additional_images %}
+    <!-- Карусель будет показана только если есть хотя бы одно изображение -->
+    <div id="productCarousel" class="carousel slide" data-bs-wrap="true">
+        <!-- Индикаторы -->
+        <div class="carousel-indicators">
+            {% if main_image %}
+                <!-- Основное изображение + дополнительные -->
+                <button type="button" data-bs-target="#productCarousel" 
+                        data-bs-slide-to="0" class="active" 
+                        aria-current="true" aria-label="Slide 1"></button>
+                
+                {% for img in additional_images %}
+                    <button type="button" data-bs-target="#productCarousel" 
+                            data-bs-slide-to="{{ forloop.counter }}" 
+                            aria-label="Slide {{ forloop.counter|add:1 }}"></button>
+                {% endfor %}
+            {% else %}
+                <!-- Только дополнительные изображения -->
+                {% for img in additional_images %}
+                    <button type="button" data-bs-target="#productCarousel" 
+                            data-bs-slide-to="{{ forloop.counter0 }}" 
+                            {% if forloop.first %}class="active"{% endif %} 
+                            aria-label="Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Слайды -->
+        <div class="carousel-inner">
+            {% if main_image %}
+                <div class="carousel-item active">
+                    <img src="{{ main_image.url }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Основное изображение товара"
+                         onerror="this.src='{% static 'images/placeholder.png' %}'">
+                </div>
+            {% endif %}
+            
+            {% for img in additional_images %}
+                <div class="carousel-item {% if not main_image and forloop.first %}active{% endif %}">
+                    <img src="{{ img.image.url }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Дополнительное изображение {{ forloop.counter }}"
+                         onerror="this.src='{% static 'images/placeholder.png' %}'">
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Кнопки навигации -->
+        {% if additional_images|length > 0 or main_image and additional_images %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-black" aria-hidden="true"></span>
+            <span class="visually-hidden">Назад</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-black" aria-hidden="true"></span>
+            <span class="visually-hidden">Вперёд</span>
+        </button>
+        {% endif %}
+    </div>
+    {% else %}
+    <!-- Заглушка если нет изображений -->
+    <div class="text-center border py-5">
+        <img src="{% static 'images/placeholder.png' %}" 
+             alt="Нет изображения" 
+             class="img-fluid"
+             style="max-height: 400px">
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="mt-4">
+        <h5>Описание:</h5>
+        <p>{{ product_det.description|default:"Описание отсутствует" }}</p>
+        
+        <h5>Цена:</h5>
+        <p>{{ product_det.price|default:"0" }} сум</p>
+        <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{ i.id }}">
+            korzinaga
+        </button>
+        
+   </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+   const carouselEl = document.getElementById('productCarousel');
+   if (carouselEl) {
+       new bootstrap.Carousel(carouselEl, {
+           interval: false,
+           wrap: true
+       });
+   }
+});
+</script>
+
+<style>
+.carousel-image {
+   max-height: 600px;
+   object-fit: contain;
+}
+</style>
+{% endblock %}
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="container mt-4">
+    <h1 class="text-center">{{ product_det.name }}</h1>
+
+    <!-- Убраны атрибуты автоматической прокрутки -->
+    <div id="productCarousel" class="carousel slide" data-bs-wrap="true">
+        <div class="carousel-indicators">
+            {% for img in product_det.images.all %}
+                <button type="button" data-bs-target="#productCarousel" 
+                        data-bs-slide-to="{{ forloop.counter0 }}" 
+                        {% if forloop.first %}class="active"{% endif %} 
+                        aria-label="Slide {{ forloop.counter }}">
+                </button>
+            {% endfor %}
+        </div>
+
+        <div class="carousel-inner">
+            {% for img in product_det.images.all %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="{{ img.image.url }}" 
+                         class="d-block w-100 carousel-image" 
+                         alt="Изображение продукта">
+                </div>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev " type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-black" aria-hidden="true"></span>
+            <span class="visually-hidden">Назад</span>
+        </button>
+        <button class="carousel-control-next " type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-black" aria-hidden="true"></span>
+            <span class="visually-hidden">Вперёд</span>
+        </button>
+    </div>
+
+    <div class="mt-4">
+        <h5>Описание:</h5>
+        <p>{{ product_det.description }}</p>
+        <h5>Цена:</h5>
+        <p>{{ product_det.price }} сум</p>
+        <a href="{% url "cart:add_to_cart" product_det.id %}" class="btn btn-sm btn-primary mt-2">В корзину</a>
+    </div>
+</div>
+
+<!-- Добавляем инициализацию карусели без автостарта -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const myCarousel = new bootstrap.Carousel(document.getElementById('productCarousel'), {
+        interval: false, // Отключаем автоматическое перелистывание
+        wrap: true // Бесконечная прокрутка
+    });
+});
+</script>
+{% endblock %}
+
+
+ {% endcomment %}

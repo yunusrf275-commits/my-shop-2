@@ -1,0 +1,32 @@
+
+
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+{% for i in product  %}
+    <div class="container mt-4">
+        <h5>Контакты</h5>
+        <p>
+        Телефон:
+        <a href="tel:+998901234567" class="text-primary text-decoration-none">
+            {{i.phone}}
+        </a>
+        </p>
+        <p>
+        Email:
+        <a href="mailto:example@mail.com" class="text-primary text-decoration-none">
+            {{ i.email}}
+        </a>
+        </p>
+        <p>
+            Address
+            <p class="text-primary text-decoration-none">
+                {{ i.address}}
+            </p>
+        </p>
+    </div>
+{% endfor %}
+{% endblock content %}

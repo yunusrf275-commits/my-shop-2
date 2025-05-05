@@ -1,0 +1,35 @@
+
+
+# Виртуальное окружение
+venv/
+myvenv/
+
+# SQLite база данных
+db.sqlite3
+
+# Файлы миграций (если хочешь исключить)
+**/migrations/*.pyc
+**/migrations/pycache/
+**/migrations/*.sqlite3
+
+# Настройки и секреты
+.env
+
+# Статические и медиа файлы, если генерируются при деплое
+staticfiles/
+media/
+
+# Кэш и временные файлы
+pycache/
+*.pyc
+*.pyo
+*.log
+*.pot
+*.mo
+*.swp
+*.bak
+*.tmp
+
+# VSCode, PyCharm и другие IDE
+.vscode/
+.idea/

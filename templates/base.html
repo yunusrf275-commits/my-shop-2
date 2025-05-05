@@ -1,0 +1,176 @@
+
+
+
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "deps1/css/bootstrap/bootstrap.min.css" %}">
+    <link rel="stylesheet" href="{% static "deps1/css/my_css.css" %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <title>{{ title }}</title>
+</head>
+<body>
+
+
+
+   <nav class="navbar navbar-expand-lg bg-white fixed-top d-none d-lg-flex">
+    <div class="container-fluid">
+      <a class="btn btn-primary me-4 mb-1" href="/">Bosh sahifa</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Переключатель навигации"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+          <li class="nav-item">
+            <a href="{% url 'cart:view_cart' %}" class="btn-close-white btn-outline-light position-relative me-4 ">
+              korzina
+              <span id="cart-count-desktop" class="bi-cart position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-bg-dark">
+                  0
+              </span>
+          </a>
+            
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary me-4 mb-1" href="{% url 'goods:contact' %}">Biz haqimizda</a>
+          </li>
+          {% if request.user.is_authenticated and request.user.is_superuser %}
+          <li class="nav-item">
+            <a class="btn btn-primary me-4" href="{% url 'admin:index' %}">Admin</a>
+          </li>
+          {% endif %}
+        </ul>
+        <form class="d-flex" role="search" method="get" action="{% url 'goods:search' %}">
+          <input class="form-control me-2" type="search" placeholder="Поиск товаров..." name="q" required>
+          <button class="btn btn-outline-success" type="submit">qidiruv</button>
+      </form>
+    
+      </div>
+    </div>
+  </nav>
+  
+ 
+
+  <nav class="navbar navbar-light bg-light fixed-bottom d-md-none border-top">
+    <div class="container d-flex justify-content-around">
+      <a href="/" class="text-center text-bg-body">
+        <i class="bi bi-house"></i><br>Bosh sahifa
+      </a>
+       <a href="{% url "goods:contact" %}" class="text-center text-bg-body">
+        <i class="bi bi-bag"></i><br>Biz haqimizda
+      </a>
+     
+      <a href="{% url 'cart:view_cart' %}" class="btn-close-white btn-outline-light position-relative me-4 ">
+        korzina
+        <span id="cart-count-mobile" class="bi-cart position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-bg-dark">
+            0
+        </span>
+    </a>
+     
+     <div class="fixed-top">
+      <form class="d-flex" role="search" method="get" action="{% url 'goods:search' %}">
+        <input class="form-control me-2" type="search" placeholder="qidiruv..." name="q" required>
+        <button class="bi bi-search" type="submit"></button>
+    </form>
+      </div>
+    </div>
+  </nav>  
+
+   
+      {% block content %}
+
+      {% endblock content %}
+
+<div>
+  <p>_</P>
+  <p>_</p>
+</div>      
+
+      <!-- Уведомление Bootstrap -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+  <div id="cart-toast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        tovar korzinaga qushildi!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+    </div>
+  </div>
+</div>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const buttons = document.querySelectorAll('.add-to-cart-btn');
+            if (buttons.length > 0) {
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', function (event) {
+                        event.preventDefault();  // <<< ВАЖНО: Остановить переход/перезагрузку
+        
+                        const productId = this.dataset.productId;
+        
+                        fetch(`/cart/add/${productId}/`)
+                            .then(response => {
+                                if (response.ok) {
+                                    updateCartInfo();
+                                    // Показать всплывашку
+                                    if (response.ok) {
+                                      updateCartInfo();
+                                  
+                                      // Показать всплывашку на 5 секунд
+                                      const toastEl = document.getElementById('cart-toast');
+                                      const toast = new bootstrap.Toast(toastEl, {
+                                          delay: 2000  // 5000 миллисекунд = 5 секунд
+                                      });
+                                      toast.show();
+                                  }
+                                    {% comment %} const toast = new bootstrap.Toast(document.getElementById('cart-toast'));
+                                    toast.show(); {% endcomment %}
+                                    
+                                } else {
+                                    alert("Ошибка при добавлении.");
+                                }
+                            });
+                    });
+                });
+            }
+        
+            function updateCartInfo() {
+                fetch('/cart/info/')
+                    .then(res => res.json())
+                    .then(data => {
+                      const desktopBadge = document.getElementById('cart-count-desktop');
+                      const mobileBadge = document.getElementById('cart-count-mobile');
+
+                        if (desktopBadge) desktopBadge.textContent = data.qty;
+                        if (mobileBadge) mobileBadge.textContent = data.qty;
+                    });
+            }
+        
+            updateCartInfo();
+        });
+        </script>
+
+<script src="{% static "deps1/js/bootstrap/bootstrap.bundle.min.js" %}"></script>
+      <!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+
+</html>
+

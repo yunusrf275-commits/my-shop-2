@@ -1,0 +1,182 @@
+
+
+/* .dropdown-toggle::after {
+  content: none;
+} */
+
+.custom-shadow {
+  box-shadow: 5px 5px 25px 19px hwb(213 83% 5%);
+}
+
+.product_id {
+  color: gray;
+  font-size: 15px;
+}
+
+.badge.bg-warning.text-dark {
+  position: absolute;
+  top: 10px;
+  right: 5px;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 1rem;
+  box-shadow: 2px 2px 15px 9px #000000;
+}
+
+.badge-banner {
+  top: 80%;
+  border-radius: 15px;
+  font-size: 0.7rem;
+}
+
+.fixed-pagination {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white; 
+  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.main-content {
+  flex: 1;
+}
+
+footer,
+.pagination-container {
+  margin-top: auto;
+}
+
+
+.content{
+  margin-top: 70px;
+  padding-top: 56px;
+}
+
+body{
+  padding-top: 70px;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .carousel-image {
+      height: 500px;
+  }
+  .carousel-inner {
+      max-width: 800px;
+      margin: 0 auto;
+  }
+}
+.corusel-item{
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .carousel-image {
+      height: 500px;
+  }
+  .carousel-inner {
+      max-width: 800px;
+      margin: 0 auto;
+  }
+}
+
+/* Кастомные стили для корзины */
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s;
+}
+
+.img-thumbnail {
+  border-radius: 0.5rem;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.alert {
+  border-radius: 0.75rem;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.btn-success {
+  background-color: #20c997;
+  border-color: #20c997;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #1aa179;
+  border-color: #1aa179;
+  transform: translateY(-2px);
+}
+
+
+/* otkuda udalit */
+
+.product-card {
+  border-radius: 10px;
+  transition: transform 0.2s;
+  border: 1px solid #eee;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-image-container {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image-container img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.btn-orange {
+  background-color: #ff6600;
+  color: white;
+  border: none;
+}
+
+.btn-orange:hover {
+  background-color: #e65c00;
+}

@@ -1,0 +1,145 @@
+
+
+
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <h3 class="mb-4">Sizni xaridlaringiz</h3>
+
+    {% if items %}
+
+        <!-- Вариант для компьютеров и планшетов -->
+        <div class="d-none d-md-block">
+            <div class="table-responsive">
+                <table class="table align-middle text-nowrap">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Xaridingiz</th>
+                            <th class="text-center">Soni</th>
+                            <th class="text-end">Narxi</th>
+                            <th class="text-end">Summasi</th>
+                            <th class="text-center">U`chirish</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                                 class="img-thumbnail"
+                                                 style="width: 50px; height: 50px; object-fit: contain;">
+                                        {% endif %}
+                                        <span class="small">{{ item.product.name }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <a href="{% url 'cart:update_quantity' item.id 'decrease' %}" class="btn btn-sm btn-outline-secondary">−</a>
+                                        <span>{{ item.quantity }}</span>
+                                        <a href="{% url 'cart:update_quantity' item.id 'increase' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                                    </div>
+                                </td>
+                                <td class="text-end small">{{ item.product.price|floatformat:2 }} сум</td>
+                                <td class="text-end small">{{ item.total_price|floatformat:2 }} сум</td>
+                                <td class="text-center">
+                                    <a href="{% url 'cart:remove' item.id %}" class="btn btn-sm btn-danger">U`chirish</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Xaridlar narxi:</th>
+                            <th class="text-end">{{ total|floatformat:2 }} сум</th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Вариант для телефонов -->
+        <div class="d-md-none">
+            {% for item in items %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                     class="me-3 rounded"
+                                     style="width: 60px; height: 60px; object-fit: contain;">
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-1">{{ item.product.name }}</h6>
+
+
+                                <small>Narxi: {{ item.product.price|floatformat:2 }} сум</small><br>
+                                <small>Summasi: {{ item.total_price|floatformat:2 }} сум</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="btn-group">
+                                <a href="{% url 'cart:update_quantity' item.id 'decrease' %}" class="btn btn-sm btn-outline-secondary">−</a>
+                                <span class="px-2">{{ item.quantity }}</span>
+                                <a href="{% url 'cart:update_quantity' item.id 'increase' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                            </div>
+                            <a href="{% url 'cart:remove' item.id %}" class="btn btn-sm btn-danger">U`chirish</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="text-end fw-bold mb-3">
+                Xaridlar narxi: {{ total|floatformat:2 }} сум
+            </div>
+        </div>
+
+        <!-- Форма оформления заказа -->
+        <form method="post" action="{% url 'cart:checkout' %}" class="mt-4">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Tolov turini tanlang(Albatta)</label>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                  <input type="radio" class="btn-check" name="payment_method" id="pm1" value="Картой" autocomplete="off" required>
+                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm1">Karta orqali</label>
+              
+                  <input type="radio" class="btn-check" name="payment_method" id="pm2" value="Наличные" autocomplete="off">
+                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm2">Klik orqali</label>
+              
+                  <input type="radio" class="btn-check" name="payment_method" id="pm3" value="QR-код" autocomplete="off">
+                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm3">QR-orqali</label>
+              
+                  <input type="radio" class="btn-check" name="payment_method" id="pm4" value="Другое" autocomplete="off">
+                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm4">Etkazib berilganda tu`layman</label>
+                </div>
+                <!-- Телефон -->
+                <div class="mb-3">
+                    {{ form.phone.label_tag }}
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+                
+                <!-- Комментарий -->
+                <div class="mb-3">
+                    {{ form.comment.label_tag }}
+                    {{ form.comment }}
+                    {{ form.comment.errors }}
+                </div>
+           
+            <button type="submit" class="btn btn-success w-100 w-md-auto">Buyurtmani juhatish</button>
+        </form>
+        <p> Xaridingiz uchun raxmat.</p>
+        
+       
+
+    {% else %}
+        <p class="text-muted">Karzinangiz bu`sh</p>
+    {% endif %}
+</div>
+
+{% endblock %}
+
