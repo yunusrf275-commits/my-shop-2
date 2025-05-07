@@ -35,6 +35,9 @@
                         {% else %}
                             <strong class="text-danger">{{ i.price|floatformat:2 }} sum</strong>
                         {% endif %}
+                        <div>
+                            <strong class="text-dark">id: {{ i.id }} </strong>
+                        </div>
                         <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{ i.id }}">
                             korzinaga
                         </button>

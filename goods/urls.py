@@ -15,4 +15,8 @@ urlpatterns = [
     path('houm/<slug:subcategory_slug>/',views.sub_houm, name='sub_houm'), 
     path('contact/', views.contact, name='contact'),
     path('product_detail/<int:pk>/',views.product_detail, name='product_detail'),
+    path('ajax/goods/', views.goods_ajax, name='goods_ajax'),
+    path('ajax/products/', views.ajax_products, name='ajax_products'),
+
+
 ]

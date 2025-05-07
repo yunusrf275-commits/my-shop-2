@@ -1,5 +1,6 @@
 
 #import re
+import requests
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from goods.models import Products
@@ -8,6 +9,7 @@ from .utils import get_or_create_cart
 from .telegram import send_telegram_message
 from django.http import JsonResponse
 from .forms import CheckoutForm
+
 
 
 
@@ -50,6 +52,32 @@ def update_quantity(request, item_id, action):
     item.save()
     return redirect('cart:view_cart')
 
+def get_geolocation(ip):
+    try:
+        response = requests.get(f'https://ipapi.co/{ip}/json/')
+        data = response.json()
+        return f"{data.get('city')}, {data.get('region')}, {data.get('country_name')}"
+    except:
+        return "Geolokatsiya aniqlanmadi"
+
+def get_geolocation_by_ip(request):
+    ip = request.META.get('HTTP_X_FORWARDED_FOR')
+    if ip:
+        ip = ip.split(',')[0]
+    else:
+        ip = request.META.get('REMOTE_ADDR')
+
+    try:
+        response = requests.get(f'https://ipapi.co/{ip}/json/', timeout=3)
+        data = response.json()
+        city = data.get('city', '')
+        region = data.get('region', '')
+        country = data.get('country_name', '')
+        if city or region or country:
+            return f"{city}, {region}, {country}"
+        return "Geolokatsiya aniqlanmadi"
+    except:
+        return "Geolokatsiya aniqlanmadi"
 
 def checkout(request):
     cart = get_or_create_cart(request)
@@ -59,6 +87,7 @@ def checkout(request):
     if request.method == 'POST':
         form = CheckoutForm(request.POST)
         if form.is_valid():
+            payment_method = request.POST.get('payment_method')
             phone = form.cleaned_data['phone']
             comment = form.cleaned_data['comment']
 
@@ -68,11 +97,20 @@ def checkout(request):
 
             message = "<b>Yangi buyurtma:</b>\n\n"
             for item in items:
-                message += f"{item.product.name} — {item.quantity} dona = {item.total_price():.2f} so'm\n"
+                message += f"{item.product.name} — {item.quantity} dona = {item.total_price():.2f} so'm  №{item.product.id}\n"
             message += f"\n<b>Jami:</b> {total:.2f} so'm"
             message += f"\n<b>Telefon:</b> {phone}"
+            message += f"\n<b>Способ оплаты:</b> {payment_method}"
             if comment:
                 message += f"\n<b>Izoh:</b> {comment}"
+                message += f"\n<b>Комментарий:</b> {comment}"
+            ip = get_geolocation(request)
+            location = get_geolocation(ip)
+            message += f"\n<b>Geolokatsiya:</b> {location}"
+            test_message = "<b>Test geolokatsiya:</b> Tashkent, Uzbekistan"
+            success = send_telegram_message(test_message)
+            print("Telegram success:", success)
+              
 
             success = send_telegram_message(message)
             if success:
@@ -102,59 +140,6 @@ def checkout(request):
     })
 
 
-# def checkout(request):
-#     cart = get_or_create_cart(request)
-#     items = cart.items.select_related('product')
-
-#     if request.method == 'POST':
-#         payment_method = request.POST.get('payment_method')
-#         phone = request.POST.get('phone')
-#         comment = request.POST.get('comment')
-
-#         if not phone:
-#             messages.error(request, "Введите номер телефона.")
-#             return redirect('cart:view_cart')
-
-#         if not items:
-#             messages.warning(request, "Корзина пуста")
-#             return redirect('cart:view_cart')
-
-#         message = "<b>Новый заказ:</b>\n\n"
-#         total = 0
-
-#         for item in items:
-#             message += f"{item.product.name} — {item.quantity} шт. = {item.total_price():.2f} сум\n"
-#             total += item.total_price()
-
-#         message += f"\n<b>Итого: {total:.2f} сум</b>"
-#         message += f"\n<b>Телефон:</b> {phone}"
-#         message += f"\n<b>Способ оплаты:</b> {payment_method}"
-#         if comment:
-#             message += f"\n<b>Комментарий:</b> {comment}"
-
-#         success = send_telegram_message(message)
-
-#         if success:
-#             # Сохраняем заказ в базу
-#             order = Order.objects.create(phone=phone, comment=comment)
-#         for item in items:
-#             OrderItem.objects.create(
-#         order=order,
-#         product=item.product,
-#         quantity=item.quantity,
-#         price=item.product.discounted_price() if item.product.discount else item.product.price
-#     )
-#             cart.items.all().delete()
-#             messages.success(request, "Заказ отправлен в Telegram!")
-#             return redirect('goods:goods')
-#         else:
-#             messages.error(request, "Не удалось отправить заказ в Telegram.")
-#             return redirect('cart:view_cart')
-
-#     messages.error(request, "Заполните форму для оформления заказа.")
-#     return redirect('cart:view_cart')
-
-
 
 def cart_info(request):
     cart = get_or_create_cart(request)
@@ -162,150 +147,3 @@ def cart_info(request):
     total_qty = sum(item.quantity for item in items)
     total_sum = sum(item.total_price() for item in items)
     return JsonResponse({'qty': total_qty, 'sum': float(total_sum)})
-
-
-
-# from pyexpat.errors import messages
-# from django.shortcuts import redirect, get_object_or_404, render
-# from goods.models import Products
-# from .models import CartItem
-# from .utils import get_or_create_cart
-
-# from .telegram import send_telegram_message
-
-# def add_to_cart(request, product_id):
-#     cart = get_or_create_cart(request)
-#     product = get_object_or_404(Products, id=product_id)
-#     item, created = CartItem.objects.get_or_create(cart=cart, product=product)
-#     if not created:
-#         item.quantity += 1
-#         item.save()
-#     return redirect('cart:view_cart')
-
-
-# def view_cart(request):
-#     cart = get_or_create_cart(request)
-#     items = cart.items.select_related('product')
-#     total = sum(item.total_price() for item in items)
-#     return render(request, 'cart/cart.html', {
-#         'cart': cart,
-#         'items': items,
-#         'total': total,
-#     })
-
-# from django.shortcuts import redirect
-# from .telegram import send_telegram_message
-
-# from django.shortcuts import redirect
-# from django.contrib import messages
-# from .telegram import send_telegram_message
-# from .utils import get_or_create_cart
-
-# def checkout(request):
-#     cart = get_or_create_cart(request)
-#     items = cart.items.select_related('product')
-
-#     if not items:
-#         messages.warning(request, "Корзина пуста")
-#         return redirect('cart:view_cart')
-
-#     message = "<b>Новый заказ:</b>\n\n"
-#     total = 0
-
-#     for item in items:
-#         message += f"{item.product.name} — {item.quantity} шт. = {item.total_price():.2f} сум\n"
-#         total += item.total_price()
-
-#     message += f"\n<b>Итого: {total:.2f} сум</b>"
-
-#     success = send_telegram_message(message)
-
-#     print("DEBUG:", success, type(success))  # отладка
-
-#     if isinstance(success, bool) and success:
-#         cart.items.all().delete()
-#         messages.success(request, "Заказ отправлен в Telegram!")
-#         return redirect('goods:goods')  # Возврат на главную
-#     else:
-#         messages.error(request, "Не удалось отправить заказ.")
-#         return redirect('cart:view_cart')
-    
-
-
-# from .models import CartItem
-
-# def remove_from_cart(request, item_id):
-#     item = CartItem.objects.filter(id=item_id).first()
-#     if item:
-#         item.delete()
-#         messages.success(request, "Товар удалён из корзины.")
-#     return redirect('cart:view_cart')
-
-
-# def update_quantity(request, item_id, action):
-#     item = CartItem.objects.filter(id=item_id).first()
-#     if item:
-#         if action == 'increase':
-#             item.quantity += 1
-#         elif action == 'decrease' and item.quantity > 1:
-#             item.quantity -= 1
-#         item.save()
-#     return redirect('cart:view_cart')
-
-
-# def checkout(request):
-#     cart = get_or_create_cart(request)
-#     items = cart.items.select_related('product')
-
-#     if not items:
-#         messages.warning(request, "Корзина пуста")
-#         return redirect('cart:view_cart')
-
-#     message = "<b>Новый заказ:</b>\n\n"
-#     total = 0
-
-#     for item in items:
-#         message += f"{item.product.name} — {item.quantity} шт. = {item.total_price():.2f} сум\n"
-#         total += item.total_price()
-
-#     message += f"\n<b>Итого: {total:.2f} сум</b>"
-
-#     success = send_telegram_message(message)  # вот здесь True/False
-
-#     if success:
-#         cart.items.all().delete()
-#         messages.success(request, "Заказ отправлен в Telegram!")
-#         return redirect('goods:goods')  # <--- Возврат на главную
-#     else:
-#         messages.error(request, "Ошибка при отправке в Telegram")
-#         return redirect('cart:view_cart')
-# def checkout(request):
-#     cart = get_or_create_cart(request)
-#     items = cart.items.select_related('product')
-
-#     if not items:
-#         messages.warning(request, "Корзина пуста")
-#         return redirect('cart:view_cart')
-
-#     message = "<b>Новый заказ:</b>\n\n"
-#     total = 0
-
-#     for item in items:
-#         name = item.product.name
-#         qty = item.quantity
-#         price = item.total_price()
-#         total += price
-#         message += f"{name} — {qty} шт. = {price:.2f} сум\n"
-
-#     message += f"\n<b>Итого: {total:.2f} сум</b>"
-
-#     sent = send_telegram_message(message)
-
-#     if sent:
-#         print("Telegram отправка:", sent, type(sent))
-#         cart.items.all().delete()
-#         messages.success(request, "Заказ отправлен в Telegram!")
-#     else:
-#         messages.error(request, "Не удалось отправить заказ в Telegram.")
-
-#     return redirect('cart:view_cart')

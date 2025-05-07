@@ -22,10 +22,7 @@ class Categories(models.Model):
         verbose_name_plural = 'Категории'
         ordering = ('name',) 
         
-
-    # def __str__(self):
-    #     return self.name
-    def str(self):
+    def __str__(self):
         if self.parent:
             return f'{self.parent} -> {self.name}'
         return self.name
@@ -34,13 +31,6 @@ class Categories(models.Model):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
-    
-   
-    
-        # # Исправлена опечатка: вместо str -> str
-        # if self.parent:
-        #     return f'{self.parent} -> {self.name}'
-        # return self.name
     
 
 
@@ -88,9 +78,6 @@ class Productimage(models.Model):
         db_table = 'products_images'
         verbose_name = 'karta tovara'
         
-
-    # def str(self):
-    #     return self.slug
     def __str__(self):
         return self.slug or f"ProductImage #{self.id}"
 
@@ -113,8 +100,3 @@ class Contact(models.Model):
         return f'Контакты: {self.slug}'
     
     from django.utils.text import slugify
-
-# def save(self, *args, **kwargs):
-#     if not self.slug:
-#         self.slug = slugify(self.name)
-#     super().save(*args, **kwargs)

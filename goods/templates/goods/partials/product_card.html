@@ -1,0 +1,43 @@
+
+{% load static %}
+<div class="col">
+    <div class="card h-100 d-flex flex-column border-primary rounded custom-shadow" style="min-height: 100%;">
+      <a href="{% url 'goods:product_detail' pk=product.pk %}">
+        <div style="height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                 style="max-height: 100%; max-width: 100%; object-fit: contain;">
+          {% else %}
+            <img src="{% static 'deps1/images/Not found image.png' %}" class="card-img-top" alt="..."
+                 style="max-height: 100%; max-width: 100%; object-fit: contain;">
+          {% endif %}
+        </div>
+      </a>
+      <div class="card-body d-flex flex-column" style="font-size: 0.9rem;">
+        <h6 class="card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h6>
+        <p class="card-text" style="max-height: 3em; overflow: hidden;">
+          {{ product.description|truncatewords:10 }}
+        </p>
+      </div>
+      <div class="card-footer text-center mt-auto border-top-0 pt-0">
+        {% if product.discount %}
+          <div>
+            <span class="text-muted" style="text-decoration: line-through;">{{ product.price }}</span><br>
+            <strong class="text-danger">{{ product.discounted_price|floatformat:2 }} sum</strong>
+          </div>
+        {% else %}
+          <div><strong class="text-danger">{{ product.price|floatformat:2 }} sum</strong></div>
+        {% endif %}
+        <div><strong class="text-dark">id: {{ product.id }}</strong></div>
+        <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">
+          korzinaga
+        </button>
+        {% if product.discount %}
+          <div class="d-flex justify-content-center mt-2">
+            <span class="badge bg-warning text-dark">{{ product.discount }}%</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  
