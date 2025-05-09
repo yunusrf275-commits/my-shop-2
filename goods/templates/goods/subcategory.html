@@ -1,0 +1,73 @@
+
+
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+{% if grandchildren %}
+  {# Есть внучки — показываем их #}
+  <div class="dropdown mb-2 position-fixed w-100" style="top:60px; z-index:1030">
+    <button class="btn btn-dark dropdown-toggle " type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      {{ subcategory.name }}
+    </button>
+    <ul class="dropdown-menu bg-danger-subtle" data-bs-theme="dark">
+      {% for grandchild in grandchildren %}
+        <li><a class="dropdown-item text-white" href="{% url 'goods:subcategory' slug=grandchild.slug %}">{{ grandchild.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  {# Внучек нет — показываем соседние подкатегории #}
+  <div class="dropdown mb-2 position-fixed w-100" style="top:60px; z-index:1030">
+    <button class="btn btn-dark dropdown-toggle " type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      {{ category.name }}
+    </button>
+    <ul class="dropdown-menu bg-danger-subtle" data-bs-theme="dark">
+      {% for subcat in subcategories %}
+        <li><a class="dropdown-item text-white" href="{% url 'goods:subcategory' slug=subcat.slug %}">{{ subcat.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+
+
+<!-- Товары -->
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 mx-auto" id="product-list">
+  {% for i in page_obj %}
+    {% include 'goods/partials/product_card.html' with product=i %}
+  {% endfor %}
+</div>
+
+<div id="load-trigger" class="mt-4 text-center">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Загрузка...</span>
+  </div>
+</div>
+
+<script>
+let currentPage = 2;
+let loading = false;
+let url = "/ajax/products/?subcategory={{ subcategory.slug }}";
+
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !loading) {
+    loading = true;
+    const fullUrl = url + "&page=" + currentPage;
+    fetch(fullUrl)
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("product-list").insertAdjacentHTML("beforeend", data.html);
+        if (!data.has_next) {
+          document.getElementById("load-trigger").remove();
+        } else {
+          currentPage++;
+          loading = false;
+        }
+      });
+  }
+}, { rootMargin: "100px" });
+
+observer.observe(document.getElementById("load-trigger"));
+</script>
+{% endblock %}

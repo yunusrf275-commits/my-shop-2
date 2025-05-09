@@ -40,6 +40,9 @@ def remove_from_cart(request, item_id):
     item = get_object_or_404(CartItem, id=item_id)
     item.delete()
     messages.success(request, "Товар удалён из корзины.")
+    storage = messages.get_messages(request)
+    for _ in storage:
+        pass
     return redirect('cart:view_cart')
 
 
@@ -107,9 +110,7 @@ def checkout(request):
             ip = get_geolocation(request)
             location = get_geolocation(ip)
             message += f"\n<b>Geolokatsiya:</b> {location}"
-            test_message = "<b>Test geolokatsiya:</b> Tashkent, Uzbekistan"
-            success = send_telegram_message(test_message)
-            print("Telegram success:", success)
+            print("Telegram success:")
               
 
             success = send_telegram_message(message)
@@ -124,11 +125,20 @@ def checkout(request):
                     )
                 cart.items.all().delete()
                 messages.success(request, "Buyurtma Telegram'ga yuborildi!")
+                storage = messages.get_messages(request)
+                for _ in storage:
+                    pass
                 return redirect('goods:goods')
             else:
                 messages.error(request, "Buyurtma yuborilmadi. Qayta urinib ko'ring.")
+                storage = messages.get_messages(request)
+                for _ in storage:
+                    pass
         else:
             messages.error(request, "Iltimos, to`g`ri ma`lumotlarni kiriting.")
+            storage = messages.get_messages(request)
+            for _ in storage:
+                pass
     else:
         form = CheckoutForm()
 

@@ -6,32 +6,49 @@
 {% load static %}
 
 {% block content %}
-<div class="dropdown mb-2 position-fixed w-100 " style="top:60px; z-index:1030">  
-    <button class="btn btn-secondary dropdown-toggle btn-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Bu`limlar   
-    </button>
-    <ul class="dropdown-menu bg-danger-subtle" data-bs-theme="dark">
-        
-        {% for i in categories %}
-          {% if i.slug == 'oziq-ovqatlar' %}
-            <li><a class="dropdown-item text-white" href="{% url 'goods:food' %}">{{ i.name }}</a></li>
-          {% elif i.slug == 'xujalik-mollari' %}
-            <li><a class="dropdown-item text-white" href="{% url 'goods:houm' %}">{{ i.name }}</a></li>
+
+<div class=" dropdown mb-2 position-fixed w-100 " style="top:60px; z-index:1030"> 
+  <button class="btn btn-dark dropdown-toggle " type="button" data-bs-toggle="dropdown" aria-expanded="false"> 
+    Бу`лимлар
+  </button>
+  <ul class="dropdown-menu bg-dark text-white border border-secondary" data-bs-theme="dark">
+    {% for cat in categories %}
+      <li class="dropdown-submenu position-relative">
+        <a class="dropdown-item dropdown-toggle text-white d-flex justify-content-between align-items-center"
+           href="{% url 'goods:category' cat.slug %}">
+          {{ cat.name }}
+          {% if cat.subcategories.all %}
+            <i class="bi bi-chevron-right"></i>
           {% endif %}
-        {% endfor %}
-      </ul>
-      {% if messages %}
-  <div class="container mt-3">
-    {% for message in messages %}
-      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
+        </a>
+        {% if cat.subcategories.all %}
+          <ul class="dropdown-menu bg-dark text-white position-absolute start-100 top-0 border border-secondary">
+            {% for subcat in cat.subcategories.all %}
+              <li class="dropdown-submenu position-relative">
+                <a class="dropdown-item dropdown-toggle text-white d-flex justify-content-between align-items-center"
+                   href="{% url 'goods:subcategory' slug=subcat.slug %}">
+                  {{ subcat.name }}
+                  {% if subcat.subcategories.all %}
+                    <i class="bi bi-chevron-right"></i>
+                  {% endif %}
+                </a>
+                {% if subcat.subcategories.all %}
+                  <ul class="dropdown-menu bg-dark text-white position-absolute start-100 top-0 border border-secondary">
+                    {% for grandchild in subcat.subcategories.all %}
+                      <li>
+                        <a class="dropdown-item text-white" href="{% url 'goods:subcategory' slug=grandchild.slug %}">{{ grandchild.name }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
     {% endfor %}
-  </div>
-{% endif %}
-   
-</div> 
+  </ul>
+</div>
 
 <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 mx-auto" 
     id="product-list">
@@ -45,6 +62,83 @@
       <span class="visually-hidden">Загрузка...</span>
     </div>
   </div>
+
+  {% comment %} <style>
+    /* Стиль вложенного подменю */
+    .dropdown-submenu {
+      position: relative;
+    }
+    
+    .dropdown-submenu > .dropdown-menu {
+      top: 0;
+      left: 100%;
+      margin-top: -1px;
+      display: none;
+      z-index: 1050;
+      min-width: 200px;
+    }
+    
+    /* Показывать подменю при наведении */
+    .dropdown-submenu:hover > .dropdown-menu {
+      display: block;
+    }
+    
+    /* Плавный переход */
+    .dropdown-menu {
+      transition: all 0.2s ease-in-out;
+    }
+    
+    /* Подсветка при наведении */
+    .dropdown-item:hover {
+      background-color: #343a40 !important;
+      color: #fff !important;
+    }
+    
+    /* Иконка стрелки вправо выравнивается */
+    .dropdown-item i {
+      margin-left: auto;
+      font-size: 0.8rem;
+    }
+    </style>
+    
+
+    <style>
+      /* Всплывающее подменю на десктопе */
+      @media (min-width: 768px) {
+        .dropdown-submenu {
+          position: relative;
+        }
+      
+        .dropdown-submenu > .dropdown-menu {
+          top: 0;
+          left: 100%;
+          margin-top: -1px;
+          display: none;
+        }
+      
+        .dropdown-submenu:hover > .dropdown-menu {
+          display: block;
+        }
+      }
+      
+      /* На телефонах — всегда вертикальный список */
+      @media (max-width: 767.98px) {
+        .dropdown-menu .dropdown-submenu > .dropdown-menu {
+          position: static;
+          margin-left: 1rem;
+          display: block;
+          border: none;
+          box-shadow: none;
+          padding-left: 0.5rem;
+        }
+      
+        .dropdown-submenu > a::after {
+          content: "▾";
+          float: right;
+        }
+      }
+      </style>  {% endcomment %}
+     
 
 <script>
     let currentPage = 2;

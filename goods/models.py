@@ -3,6 +3,7 @@
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
+import itertools
 
 
 
@@ -34,36 +35,39 @@ class Categories(models.Model):
     
 
 
+
 class Products(models.Model):
-    name = models.CharField(max_length=150, unique=True, verbose_name='Название')
+    name = models.CharField(max_length=150, verbose_name='Название')
     slug = models.SlugField(max_length=200, unique=True, blank=True, null=True, verbose_name='URL')
     description = models.TextField(blank=True, null=True, verbose_name='Описание')
     image = models.ImageField(upload_to='goods_images', blank=True, null=True, verbose_name='Изображение')
     price = models.DecimalField(default=0.00, max_digits=15, decimal_places=2, verbose_name='Цена')
     discount = models.DecimalField(default=0.00, max_digits=10, decimal_places=1, blank=True, null=True, verbose_name='Скидка в %')
-    category = models.ForeignKey(to=Categories, on_delete=models.CASCADE, verbose_name='Категория')
-
+    category = models.ForeignKey(to='Categories', on_delete=models.CASCADE, verbose_name='Категория')
 
     class Meta:
         db_table = 'product'
         verbose_name = 'Продукт'
         verbose_name_plural = 'Продукты'
-        ordering = ('name',) 
-    
+        ordering = ('name',)
 
     def __str__(self):
         return self.name
-   
-
+    
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
+        if not self.slug or Products.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+            base_slug = slugify(self.name)
+            slug = base_slug
+            counter = 1
+            while Products.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
         super().save(*args, **kwargs)
-    
-    
+
     def discounted_price(self):
         if self.discount:
-            return self.price - (self.price*self.discount/100)
+            return self.price - (self.price * self.discount / 100)
         return self.price
     
     

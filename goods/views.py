@@ -15,6 +15,23 @@ from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from django.http import JsonResponse
 
+from django.urls import reverse
+
+def get_absolute_url(self):
+    return reverse('goods:subcategory', kwargs={'slug': self.slug})
+
+def get_all_descendants(category):
+    descendants = []
+
+    def recurse(cat):
+        children = cat.subcategories.all()
+        for child in children:
+            descendants.append(child)
+            recurse(child)
+
+    recurse(category)
+    return descendants
+
 
 def goods(request):
 
@@ -24,7 +41,8 @@ def goods(request):
     paginator = Paginator(products, 20)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number) 
-    categories = Categories.objects.filter(parent__isnull=True)
+    #categories = Categories.objects.filter(parent__isnull=True)
+    categories = Categories.objects.filter(parent__isnull=True).prefetch_related('subcategories','subcategories__subcategories')
 
     context ={
         'page_obj': page_obj,
@@ -110,73 +128,48 @@ def ajax_products(request):
         'has_next': page_obj.has_next()
     })
 
-def food(request):
 
-    category = Categories.objects.filter(id=1).first()
+def category_view(request, slug):
+    category = get_object_or_404(Categories, slug=slug, parent__isnull=True)
     subcategories = category.subcategories.all()
-    goods_food = list(Products.objects.filter(category__in=[category]+ list(subcategories)))
-    random.shuffle(goods_food)
-    paginator = Paginator(goods_food, 10)
+    all_related_cats = [category] + get_all_descendants(category)
+    products = list(Products.objects.filter(category__in=all_related_cats))
+    random.shuffle(products)
+    paginator = Paginator(products, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
-                                
     context = {
         'category': category,
         'subcategories': subcategories,
         'page_obj': page_obj,
-        'title': 'producti'
+        'categories': Categories.objects.filter(parent__isnull=True),
+        'title': category.name,
     }
+    return render(request, 'goods/category.html', context)
 
-    return render (request, 'goods/food.html', context)
 
 
-def sub_food(request,subcategory_slug):
-
-  
-    subcategory = get_object_or_404(Categories,slug=subcategory_slug, parent__isnull=False)
-    prducts = list(Products.objects.filter(category=subcategory))
-    random.shuffle(prducts)
-    paginator = Paginator(prducts,10)
+def subcategory_view(request, slug):
+    subcategory = get_object_or_404(Categories, slug=slug)
+    category = subcategory.parent if subcategory.parent else subcategory
+    all_related_cats = [subcategory] + get_all_descendants(subcategory)
+    products = list(Products.objects.filter(category__in=all_related_cats))
+    random.shuffle(products)
+    paginator = Paginator(products, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
-    category = Categories.objects.filter(id=1).first()
     subcategories = category.subcategories.all()
-   
-
+    grandchildren = subcategory.subcategories.all()  # для выпадающего меню внучек
     context = {
         'subcategory': subcategory,
-        'page_obj':page_obj,
-        'subcategories': subcategories,
-        'title': 'podkategoriya produkti'
-
-    }
-    return render (request, 'goods/sub_food.html', context)
-
-
-def houm(request):
-
-    category = Categories.objects.filter(id=3).first()
-    subcategoriess = category.subcategories.all()
-    goods_food = list(Products.objects.filter(category__in=[category]+ list(subcategoriess)))
-    random.shuffle(goods_food)
-    paginator = Paginator(goods_food, 10)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
-
-                                            
-    
-
-    context = {
         'category': category,
-        'subcategoriess': subcategoriess,
+        'subcategories': subcategories,
+        'grandchildren': grandchildren,
         'page_obj': page_obj,
-        'title': 'hoztovari'
+        'categories': Categories.objects.filter(parent__isnull=True),
+        'title': subcategory.name,
     }
-
-    return render (request, 'goods/houm_goods.html', context)
-
+    return render(request, 'goods/subcategory.html', context)
 
 
 def product_detail(request,pk):
@@ -190,28 +183,6 @@ def product_detail(request,pk):
     return render(request,"goods/product_detail.html", context)
 
 
-def sub_houm(request,subcategory_slug):
-
-  
-    subcategory = get_object_or_404(Categories,slug=subcategory_slug, parent__isnull=False)
-    prducts = list(Products.objects.filter(category=subcategory))
-    random.shuffle(prducts)
-    paginator = Paginator(prducts,10)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
-
-    category = Categories.objects.filter(id=3).first()
-    houm_subcategories = category.subcategories.all()
-   
-
-    context = {
-        'subcategory': subcategory,
-        'page_obj':page_obj,
-        'houm_subcategories': houm_subcategories,
-        'title': 'podkotegoriya hoztovari'
-
-    }
-    return render (request, 'goods/sub_houm.html', context)
 
 
 def contact(request):
@@ -239,3 +210,5 @@ def search(request):
         'results': results,
         'title': f'Поиск: {query}'
     })
+
+

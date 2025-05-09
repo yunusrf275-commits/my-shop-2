@@ -21,6 +21,6 @@ class CheckoutForm(forms.Form):
         widget=forms.Textarea(attrs={
             'class': 'form-control',
             'rows': 2,
-            'placeholder': 'Misol: Soat 18 dan keyin uyda odam bo‘ladi.'
+            'placeholder': 'Misol: Soat 18 dan keyin uyda odam bo`ladi.'
         })
     )
