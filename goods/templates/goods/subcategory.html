@@ -10,7 +10,7 @@
     <button class="btn btn-dark dropdown-toggle " type="button" data-bs-toggle="dropdown" aria-expanded="false">
       {{ subcategory.name }}
     </button>
-    <ul class="dropdown-menu bg-danger-subtle" data-bs-theme="dark">
+    <ul class="dropdown-menu bg-danger" data-bs-theme="dark">
       {% for grandchild in grandchildren %}
         <li><a class="dropdown-item text-white" href="{% url 'goods:subcategory' slug=grandchild.slug %}">{{ grandchild.name }}</a></li>
       {% endfor %}

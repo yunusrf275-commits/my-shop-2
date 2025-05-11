@@ -73,6 +73,7 @@ def goods_ajax(request):
     for product in page_obj:
         html += render_to_string('goods/partials/product_card.html', {'product': product}, request=request)
 
+
     return JsonResponse({
         'html': html,
         'has_next': page_obj.has_next()
