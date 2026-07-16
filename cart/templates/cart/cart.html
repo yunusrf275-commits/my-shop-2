@@ -110,13 +110,13 @@
                 <div class="d-grid gap-2 d-md-flex justify-content-md-start">
                   <input type="radio" class="btn-check" name="payment_method" id="pm1" value="Картой" autocomplete="off" required>
                   <label class="btn btn-outline-primary w-100 w-md-auto" for="pm1">Karta orqali</label>
-              
+
                   <input type="radio" class="btn-check" name="payment_method" id="pm2" value="Наличные" autocomplete="off">
                   <label class="btn btn-outline-primary w-100 w-md-auto" for="pm2">Klik orqali</label>
-              
+
                   <input type="radio" class="btn-check" name="payment_method" id="pm3" value="QR-код" autocomplete="off">
                   <label class="btn btn-outline-primary w-100 w-md-auto" for="pm3">QR-orqali</label>
-              
+
                   <input type="radio" class="btn-check" name="payment_method" id="pm4" value="Другое" autocomplete="off">
                   <label class="btn btn-outline-primary w-100 w-md-auto" for="pm4">Etkazib berilganda tu`layman</label>
                 </div>
@@ -126,22 +126,22 @@
                     {{ form.phone }}
                     {{ form.phone.errors }}
                 </div>
-                
+
                 <!-- Комментарий -->
                 <div class="mb-3">
                     {{ form.comment.label_tag }}
                     {{ form.comment }}
                     {{ form.comment.errors }}
                 </div>
-           
+
             <button type="submit" class="btn btn-success w-100 w-md-auto">Buyurtmani juhatish</button>
         </form>
         <p> Xaridingiz uchun raxmat.</p>
-        
-       
+
+
 
     {% else %}
-        <p class="text-muted">Karzinangiz bu`sh</p>
+        <p class="text-muted">Karzinangiz bu`sh xaridingiz ucun raxmat</p>
     {% endif %}
 </div>
 

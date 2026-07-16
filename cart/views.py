@@ -106,12 +106,11 @@ def checkout(request):
             message += f"\n<b>Способ оплаты:</b> {payment_method}"
             if comment:
                 message += f"\n<b>Izoh:</b> {comment}"
-                message += f"\n<b>Комментарий:</b> {comment}"
             ip = get_geolocation(request)
             location = get_geolocation(ip)
             message += f"\n<b>Geolokatsiya:</b> {location}"
             print("Telegram success:")
-              
+
 
             success = send_telegram_message(message)
             if success:

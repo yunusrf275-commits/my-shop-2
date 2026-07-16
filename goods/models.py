@@ -4,8 +4,7 @@ from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
 import itertools
-    
-from django.utils.text import slugify
+
 
 class Categories(models.Model):
     name = models.CharField(max_length=150, verbose_name='Название')
@@ -43,7 +42,6 @@ class Categories(models.Model):
             self.slug = slug
         super().save(*args, **kwargs)
 
-from django.utils.text import slugify
 
 class Products(models.Model):
     name = models.CharField(max_length=150, verbose_name='Название')
@@ -70,7 +68,7 @@ class Products(models.Model):
             self.slug = slug
         super().save(*args, **kwargs)
 
-  
+
 
     def discounted_price(self):
         if self.discount:
@@ -78,23 +76,23 @@ class Products(models.Model):
         return self.price
     def __str__(self):
         return self.name
-    
-    
+
+
 class Productimage(models.Model):
     product = models.ForeignKey(Products,related_name="images",on_delete=models.CASCADE)
     slug = models.SlugField(max_length=200, unique=True, blank=True, null=True, verbose_name='URL')
     image = models.ImageField(upload_to="products_images")
-   
+
 
 
     class Meta:
         db_table = 'products_images'
         verbose_name = 'karta tovara'
-        
+
     def __str__(self):
         return self.slug or f"ProductImage #{self.id}"
 
-    
+
 
 
 class Contact(models.Model):
@@ -107,9 +105,9 @@ class Contact(models.Model):
         db_table = 'contact'
         verbose_name = 'Контактная информация'
         verbose_name_plural = 'Контактная информация'
-        
+
 
     def __str__(self):
         return f'Контакты: {self.slug}'
-    
+
     from django.utils.text import slugify

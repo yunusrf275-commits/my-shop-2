@@ -10,19 +10,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static "deps1/css/bootstrap/bootstrap.min.css" %}">
-    <link rel="stylesheet" href="{% static "deps1/css/my_css.css" %}">
+
+    <!-- 🔹 SEO -->
+    <title>{{ title }}</title>
+    <meta name="description" content="2525.uz — интернет-магазин с качественными товарами в Узбекистане. Доставка, удобный заказ, лучшие цены.">
+    <meta name="keywords" content="2525.uz, интернет магазин, Узбекистан, купить онлайн, доставка, товары">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="2525.uz">
+
+    <!-- 🔹 Open Graph (для соцсетей и мессенджеров) -->
+    <meta property="og:title" content="2525.uz — интернет-магазин">
+    <meta property="og:description" content="Качественные товары с доставкой по Узбекистану.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://2525.uz">
+    <meta property="og:image" content="https://2525.uz/static/images/logo.png">
+
+    <!-- 🔹 Иконка сайта -->
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'deps1/css/bootstrap/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'deps1/css/my_css.css' %}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css" rel="stylesheet">
-    <title>{{ title }}</title>
 </head>
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <link rel="stylesheet" href="{% static "deps1/css/bootstrap/bootstrap.min.css" %}">-->
+<!--    <link rel="stylesheet" href="{% static "deps1/css/my_css.css" %}">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css" rel="stylesheet">-->
+<!--    <title>{{ title }}</title>-->
+<!--</head>-->
 <body>
 
-
-
-   <nav class="navbar navbar-expand-lg bg-white fixed-top d-none d-lg-flex">
+<nav class="navbar navbar-expand-lg bg-white fixed-top d-none d-lg-flex">
+    <span class="navbar-brand text-danger font-monospace">2525.uz</span>
     <div class="container-fluid">
-      <a class="btn btn-primary me-4 mb-1" href="/">Bosh sahifa</a>
+      <a class="btn btn-outline-primary btn-sm ms-5" target="_blank" href="/">Bosh sahifa</a>
       <button
         class="navbar-toggler"
         type="button"
@@ -36,30 +62,35 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        
+
           <li class="nav-item">
-            <a href="{% url 'cart:view_cart' %}" class="btn-close-white btn-outline-light position-relative me-4 ">
+            <a class="btn btn-outline-primary btn-sm ms-5" target="_blank" href="{% url 'goods:contact' %}">Biz haqimizda</a>
+          </li>
+          <li class="nav-item">
+            <a href="https://t.me/Store2525uz_bot" class="btn btn-outline-primary btn-sm ms-5" target="_blank">
+              <i class="bi bi-telegram"></i>Telegram Bot
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="{% url 'cart:view_cart' %}" class="btn-close-white btn-outline-light position-relative me-4 m-3">
               korzina
               <span id="cart-count-desktop" class="bi-cart position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-bg-dark">
                   0
               </span>
-          </a>
-            
-          </li>
-          <li class="nav-item">
-            <a class="btn btn-primary me-4 mb-1" href="{% url 'goods:contact' %}">Biz haqimizda</a>
+            </a>
+
           </li>
           {% if request.user.is_authenticated and request.user.is_superuser %}
           <li class="nav-item">
-            <a class="btn btn-primary me-4" href="{% url 'admin:index' %}">Admin</a>
+            <a class="btn btn-danger me-4" href="{% url 'admin:index' %}">Admin</a>
           </li>
           {% endif %}
         </ul>
         <form class="d-flex" role="search" method="get" action="{% url 'goods:search' %}">
-          <input class="form-control me-2" type="search" placeholder="Поиск товаров..." name="q" required>
+          <input class="form-control me-2" type="search" placeholder="QIDIRUV..." name="q" required>
           <button class="btn btn-outline-success" type="submit">qidiruv</button>
       </form>
-    
+
       </div>
     </div>
   </nav>
@@ -70,31 +101,37 @@
 
     <a href="/" class="text-center text-dark small">
       <i class="bi bi-house fs-3"></i><br>
-      <span>Bosh sahifa</span>
+      <!--<span>Bosh sahifa</span>-->
     </a>
 
     <a href="{% url 'goods:contact' %}" class="text-center text-dark small">
       <i class="bi bi-info-circle fs-3"></i><br>
-      <span>Biz haqimizda</span>
+      <!--<span>Biz haqimizda</span>-->
     </a>
+    <a href="https://t.me/my2525uz_bot" class="text-center text-dark small">
+      <i class="bi bi-telegram fs-3"></i><br>
+      <!--<span>Telegram Bot</span>-->
+    </a>
+
 
     <a href="{% url 'cart:view_cart' %}" class="position-relative text-center text-dark small">
       <i class="bi bi-cart fs-3"></i><br>
-      <span>Korzina</span>
+      <!--<span>Korzina</span>-->
       <span id="cart-count-mobile" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
         0
       </span>
     </a>
-     <div class="fixed-top">
+    <div class="fixed-top bg-info-subtle d-flex align-items-center justify-content-between px-3 py-2">
+      <span class="text-danger font-monospace">2525.uz</span>
       <form class="d-flex bg-body" role="search" method="get" action="{% url 'goods:search' %}">
         <input class="form-control me-2 " type="search" placeholder="qidiruv..." name="q" required>
         <button class="bi bi-search" type="submit"></button>
-    </form>
-      </div>
+      </form>
+    </div>
 
   </div>
 </nav>
-   
+
       {% block content %}
 
       {% endblock content %}
@@ -102,7 +139,7 @@
 <div>
   <p>_</P>
   <p>_</p>
-</div>      
+</div>
 
       <!-- Уведомление Bootstrap -->
 <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
@@ -124,9 +161,9 @@
                 buttons.forEach(btn => {
                     btn.addEventListener('click', function (event) {
                         event.preventDefault();  // <<< ВАЖНО: Остановить переход/перезагрузку
-        
+
                         const productId = this.dataset.productId;
-        
+
                         fetch(`/cart/add/${productId}/`)
                             .then(response => {
                                 if (response.ok) {
@@ -134,7 +171,7 @@
                                     // Показать всплывашку
                                     if (response.ok) {
                                       updateCartInfo();
-                                  
+
                                       // Показать всплывашку на 5 секунд
                                       const toastEl = document.getElementById('cart-toast');
                                       const toast = new bootstrap.Toast(toastEl, {
@@ -144,7 +181,7 @@
                                   }
                                     {% comment %} const toast = new bootstrap.Toast(document.getElementById('cart-toast'));
                                     toast.show(); {% endcomment %}
-                                    
+
                                 } else {
                                     alert("Ошибка при добавлении.");
                                 }
@@ -152,7 +189,7 @@
                     });
                 });
             }
-        
+
             function updateCartInfo() {
                 fetch('/cart/info/')
                     .then(res => res.json())
@@ -164,7 +201,7 @@
                         if (mobileBadge) mobileBadge.textContent = data.qty;
                     });
             }
-        
+
             updateCartInfo();
         });
         </script>

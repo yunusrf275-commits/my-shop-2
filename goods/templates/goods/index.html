@@ -7,14 +7,14 @@
 
 {% block content %}
 
-<div class="dropdown mb-2 position-fixed w-100" style="top:60px; z-index:1030">
+<div class="dropdown mb-0 position-fixed w-100" style="top:60px; z-index:1030">
   <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Бўлимлар
+   BU`LIMLAR
   </button>
    <ul class="dropdown-menu bg-danger-subtle" data-bs-theme="dark">
     {% for cat in categories %}
       <li class="dropdown-submenu position-relative">
-        <a class="dropdown-item dropdown-toggle text-white d-flex justify-content-between align-items-center" 
+        <a class="dropdown-item dropdown-toggle text-white d-flex justify-content-between align-items-center"
            href="{% url 'goods:category' cat.slug %}">
           {{ cat.name }}
           {% if cat.subcategories.all %}<i class="bi bi-chevron-right"></i>{% endif %}
@@ -50,7 +50,7 @@
   </ul>
 </div>
 
-<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 mx-auto" 
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3 mx-auto"
     id="product-list">
     {% for i in page_obj %}
       {% include 'goods/partials/product_card.html' with product=i %}
@@ -101,7 +101,7 @@
 {% comment %} <script>
     let currentPage = 2;
     let loading = false;
-    
+
     const observer = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && !loading) {
             loading = true;
@@ -110,7 +110,7 @@
                 .then(data => {
                     const container = document.getElementById("product-list");
                     container.insertAdjacentHTML("beforeend", data.html);
-    
+
                     if (!data.has_next) {
                         document.getElementById("load-trigger").remove();
                     } else {
@@ -122,7 +122,7 @@
             }, {
               rootMargin: "100px"
             });
-            
+
             observer.observe(document.getElementById("load-trigger"));
-          </script> 
+          </script>
            {% endcomment %}

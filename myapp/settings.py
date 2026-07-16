@@ -31,8 +31,17 @@ SECRET_KEY = config('DJANGO_SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG',cast=bool)
 
-ALLOWED_HOSTS = []
+#ALLOWED_HOSTS = ['yunusrf.pythonanywhere.com']
+#ALLOWED_HOSTS = ["www.2525.uz","2525.uz"]
+ALLOWED_HOSTS = [
+    "www.2525.uz",
+    "2525.uz",
+    "webapp-2748681.pythonanywhere.com",
+    "yunusrf.pythonanywhere.com",
+]
 
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Application definition
 
@@ -40,8 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
+    'django.contrib.sessions',    'django.contrib.messages',
     'django.contrib.staticfiles',
 
     'goods',
@@ -139,6 +147,8 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static'
 
     ]
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 MEDIA_URL = '/media/'
 

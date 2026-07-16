@@ -1,0 +1,2294 @@
+[
+{
+  "model": "goods.categories",
+  "pk": 1,
+  "fields": {
+    "name": "Oziq-ovqatlar",
+    "slug": "oziq-ovqatlar",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 2,
+  "fields": {
+    "name": "Meva-sabzavotlar",
+    "slug": "meva-sabzavotlar",
+    "parent": 1
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 3,
+  "fields": {
+    "name": "Shirinliklar",
+    "slug": "shirinliklar",
+    "parent": 1
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 4,
+  "fields": {
+    "name": "Gosh mahsulotlari",
+    "slug": "gosh-mahsulotlari",
+    "parent": 1
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 5,
+  "fields": {
+    "name": "Xujalik uchun",
+    "slug": "xujalik-uchun",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 6,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari",
+    "slug": "uy-rozgor-buyumlari",
+    "parent": 5
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 7,
+  "fields": {
+    "name": "Oshxona buyumlari",
+    "slug": "oshxona-buyumlari",
+    "parent": 5
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 8,
+  "fields": {
+    "name": "Uy va tozalik",
+    "slug": "uy-va-tozalik",
+    "parent": 5
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 9,
+  "fields": {
+    "name": "Ayollar uchun",
+    "slug": "ayollar-uchun",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 10,
+  "fields": {
+    "name": "Yozgi kiyimlar",
+    "slug": "yozgi-kiyimlar",
+    "parent": 9
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 11,
+  "fields": {
+    "name": "Qishgi kiyimlar",
+    "slug": "qishgi-kiyimlar",
+    "parent": 9
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 12,
+  "fields": {
+    "name": "Poyafzallar",
+    "slug": "poyafzallar",
+    "parent": 9
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 13,
+  "fields": {
+    "name": "Aksesuarlar",
+    "slug": "aksesuarlar",
+    "parent": 9
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 14,
+  "fields": {
+    "name": "Erkaklar uchun",
+    "slug": "erkaklar-uchun",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 15,
+  "fields": {
+    "name": "Yozgi kiyimlar",
+    "slug": "yozgi-kiyimlar-1",
+    "parent": 14
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 16,
+  "fields": {
+    "name": "Qishgi kiyimlar",
+    "slug": "qishgi-kiyimlar-1",
+    "parent": 14
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 17,
+  "fields": {
+    "name": "Poyafzallar",
+    "slug": "poyafzallar-1",
+    "parent": 14
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 18,
+  "fields": {
+    "name": "Aksesuarlar",
+    "slug": "aksesuarlar-1",
+    "parent": 14
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 19,
+  "fields": {
+    "name": "Bolalar uchun",
+    "slug": "bolalar-uchun",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 20,
+  "fields": {
+    "name": "Yozgi kiyimlar",
+    "slug": "yozgi-kiyimlar-2",
+    "parent": 19
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 21,
+  "fields": {
+    "name": "Qishgi kiyimlar",
+    "slug": "qishgi-kiyimlar-2",
+    "parent": 19
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 22,
+  "fields": {
+    "name": "Poyafzallar",
+    "slug": "poyafzallar-2",
+    "parent": 19
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 23,
+  "fields": {
+    "name": "Aksesuarlar",
+    "slug": "aksesuarlar-2",
+    "parent": 19
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 24,
+  "fields": {
+    "name": "Maishiy texnika",
+    "slug": "maishiy-texnika",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 25,
+  "fields": {
+    "name": "Televizorlar",
+    "slug": "televizorlar",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 26,
+  "fields": {
+    "name": "Muzlatgichlar",
+    "slug": "muzlatgichlar",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 27,
+  "fields": {
+    "name": "Kir yuvish mashinalari",
+    "slug": "kir-yuvish-mashinalari",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 28,
+  "fields": {
+    "name": "Kompyuterlar",
+    "slug": "kompyuterlar",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 29,
+  "fields": {
+    "name": "Telefonlar",
+    "slug": "telefonlar",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 30,
+  "fields": {
+    "name": "Aksesuarlar",
+    "slug": "aksesuarlar-3",
+    "parent": 24
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 31,
+  "fields": {
+    "name": "Qurilish uchun",
+    "slug": "qurilish-uchun",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 32,
+  "fields": {
+    "name": "Aboylar",
+    "slug": "aboylar",
+    "parent": 31
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 33,
+  "fields": {
+    "name": "Buyoq mahsulotlari",
+    "slug": "buyoq-mahsulotlari",
+    "parent": 31
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 34,
+  "fields": {
+    "name": "Quruq qorishmalar",
+    "slug": "quruq-qorishmalar",
+    "parent": 31
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 35,
+  "fields": {
+    "name": "Mebellar",
+    "slug": "mebellar",
+    "parent": null
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 36,
+  "fields": {
+    "name": "Yumshoq mebellar",
+    "slug": "yumshoq-mebellar",
+    "parent": 35
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 37,
+  "fields": {
+    "name": "Oshxona mebellari",
+    "slug": "oshxona-mebellari",
+    "parent": 35
+  }
+},
+{
+  "model": "goods.categories",
+  "pk": 38,
+  "fields": {
+    "name": "Ofis mebellari",
+    "slug": "ofis-mebellari",
+    "parent": 35
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 1,
+  "fields": {
+    "name": "Aboylar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu aboylar uchun mahsulot.",
+    "image": "goods_images/stroymateriali.jpeg",
+    "price": "89240.00",
+    "discount": "10.0",
+    "category": 32
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 2,
+  "fields": {
+    "name": "Aboylar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu aboylar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_62W2JZp.jpeg",
+    "price": "41372.00",
+    "discount": "5.0",
+    "category": 32
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 3,
+  "fields": {
+    "name": "Aboylar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu aboylar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_iW3rL3L.jpeg",
+    "price": "19849.00",
+    "discount": "5.0",
+    "category": 32
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 4,
+  "fields": {
+    "name": "Aboylar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu aboylar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_hhrjBO1.jpeg",
+    "price": "83597.00",
+    "discount": "0.0",
+    "category": 32
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 5,
+  "fields": {
+    "name": "Aboylar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu aboylar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_1bfoeVa.jpeg",
+    "price": "87886.00",
+    "discount": "5.0",
+    "category": 32
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 6,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/detskaya.jpeg",
+    "price": "58789.00",
+    "discount": "10.0",
+    "category": 23
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 7,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/detskaya_kHzTm8U.jpeg",
+    "price": "24964.00",
+    "discount": "0.0",
+    "category": 23
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 8,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/detskaya_6ABmklu.jpeg",
+    "price": "34091.00",
+    "discount": "10.0",
+    "category": 23
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 9,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/detskaya_rQrFYKx.jpeg",
+    "price": "73855.00",
+    "discount": "0.0",
+    "category": 23
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 10,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/detskaya_t9Zwr0a.jpeg",
+    "price": "10128.00",
+    "discount": "5.0",
+    "category": 23
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 11,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/ditteh.jpg",
+    "price": "43032.00",
+    "discount": "0.0",
+    "category": 30
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 12,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/ditteh_lZPGISW.jpg",
+    "price": "36050.00",
+    "discount": "0.0",
+    "category": 30
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 13,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/ditteh_JV3w1ih.jpg",
+    "price": "34102.00",
+    "discount": "0.0",
+    "category": 30
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 14,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/ditteh_iJmbSnv.jpg",
+    "price": "94488.00",
+    "discount": "5.0",
+    "category": 30
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 15,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/ditteh_EhCLBgu.jpg",
+    "price": "14488.00",
+    "discount": "0.0",
+    "category": 30
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 16,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/jenskaya.jpg",
+    "price": "26010.00",
+    "discount": "10.0",
+    "category": 13
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 17,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_KmOXasb.jpg",
+    "price": "24596.00",
+    "discount": "5.0",
+    "category": 13
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 18,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_8MilGR9.jpg",
+    "price": "18528.00",
+    "discount": "10.0",
+    "category": 13
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 19,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_1q20vC7.jpg",
+    "price": "51358.00",
+    "discount": "5.0",
+    "category": 13
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 20,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_OZYZZpk.jpg",
+    "price": "35642.00",
+    "discount": "10.0",
+    "category": 13
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 21,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/mujskaya.jpeg",
+    "price": "73619.00",
+    "discount": "15.0",
+    "category": 18
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 22,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_Z6kBkgN.jpeg",
+    "price": "73391.00",
+    "discount": "0.0",
+    "category": 18
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 23,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_Osv8C4L.jpeg",
+    "price": "33293.00",
+    "discount": "0.0",
+    "category": 18
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 24,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_1NKV90k.jpeg",
+    "price": "77781.00",
+    "discount": "0.0",
+    "category": 18
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 25,
+  "fields": {
+    "name": "Aksesuarlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu aksesuarlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_MT4qGEV.jpeg",
+    "price": "79151.00",
+    "discount": "0.0",
+    "category": 18
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 26,
+  "fields": {
+    "name": "Buyoq mahsulotlari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu buyoq mahsulotlari uchun mahsulot.",
+    "image": "goods_images/stroymateriali_YC2vjeT.jpeg",
+    "price": "88620.00",
+    "discount": "5.0",
+    "category": 33
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 27,
+  "fields": {
+    "name": "Buyoq mahsulotlari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu buyoq mahsulotlari uchun mahsulot.",
+    "image": "goods_images/stroymateriali_W7Xr22r.jpeg",
+    "price": "95762.00",
+    "discount": "5.0",
+    "category": 33
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 28,
+  "fields": {
+    "name": "Buyoq mahsulotlari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu buyoq mahsulotlari uchun mahsulot.",
+    "image": "goods_images/stroymateriali_N1jgZyt.jpeg",
+    "price": "17571.00",
+    "discount": "10.0",
+    "category": 33
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 29,
+  "fields": {
+    "name": "Buyoq mahsulotlari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu buyoq mahsulotlari uchun mahsulot.",
+    "image": "goods_images/stroymateriali_0jLJqrY.jpeg",
+    "price": "66916.00",
+    "discount": "0.0",
+    "category": 33
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 30,
+  "fields": {
+    "name": "Buyoq mahsulotlari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu buyoq mahsulotlari uchun mahsulot.",
+    "image": "goods_images/stroymateriali_2hBH13L.jpeg",
+    "price": "96569.00",
+    "discount": "15.0",
+    "category": 33
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 31,
+  "fields": {
+    "name": "Gosh mahsulotlari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu gosh mahsulotlari uchun mahsulot.",
+    "image": "goods_images/obrazec.jpeg",
+    "price": "89397.00",
+    "discount": "10.0",
+    "category": 4
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 32,
+  "fields": {
+    "name": "Gosh mahsulotlari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu gosh mahsulotlari uchun mahsulot.",
+    "image": "goods_images/obrazec_fwCCSGO.jpeg",
+    "price": "80362.00",
+    "discount": "10.0",
+    "category": 4
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 33,
+  "fields": {
+    "name": "Gosh mahsulotlari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu gosh mahsulotlari uchun mahsulot.",
+    "image": "goods_images/obrazec_GDIusdY.jpeg",
+    "price": "80970.00",
+    "discount": "0.0",
+    "category": 4
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 34,
+  "fields": {
+    "name": "Gosh mahsulotlari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu gosh mahsulotlari uchun mahsulot.",
+    "image": "goods_images/obrazec_4jMbNAv.jpeg",
+    "price": "37333.00",
+    "discount": "10.0",
+    "category": 4
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 35,
+  "fields": {
+    "name": "Gosh mahsulotlari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu gosh mahsulotlari uchun mahsulot.",
+    "image": "goods_images/obrazec_9BPdURW.jpeg",
+    "price": "77263.00",
+    "discount": "0.0",
+    "category": 4
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 36,
+  "fields": {
+    "name": "Kir yuvish mashinalari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu kir yuvish mashinalari uchun mahsulot.",
+    "image": "goods_images/ditteh_clVt1jI.jpg",
+    "price": "11932.00",
+    "discount": "15.0",
+    "category": 27
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 37,
+  "fields": {
+    "name": "Kir yuvish mashinalari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu kir yuvish mashinalari uchun mahsulot.",
+    "image": "goods_images/ditteh_SFykSSu.jpg",
+    "price": "77200.00",
+    "discount": "5.0",
+    "category": 27
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 38,
+  "fields": {
+    "name": "Kir yuvish mashinalari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu kir yuvish mashinalari uchun mahsulot.",
+    "image": "goods_images/ditteh_rXSo4us.jpg",
+    "price": "29377.00",
+    "discount": "15.0",
+    "category": 27
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 39,
+  "fields": {
+    "name": "Kir yuvish mashinalari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu kir yuvish mashinalari uchun mahsulot.",
+    "image": "goods_images/ditteh_GMFyPFV.jpg",
+    "price": "47366.00",
+    "discount": "0.0",
+    "category": 27
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 40,
+  "fields": {
+    "name": "Kir yuvish mashinalari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu kir yuvish mashinalari uchun mahsulot.",
+    "image": "goods_images/ditteh_Z1qUCLq.jpg",
+    "price": "36095.00",
+    "discount": "0.0",
+    "category": 27
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 41,
+  "fields": {
+    "name": "Kompyuterlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu kompyuterlar uchun mahsulot.",
+    "image": "goods_images/ditteh_1gxtClr.jpg",
+    "price": "34564.00",
+    "discount": "15.0",
+    "category": 28
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 42,
+  "fields": {
+    "name": "Kompyuterlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu kompyuterlar uchun mahsulot.",
+    "image": "goods_images/ditteh_QflkASo.jpg",
+    "price": "77537.00",
+    "discount": "10.0",
+    "category": 28
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 43,
+  "fields": {
+    "name": "Kompyuterlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu kompyuterlar uchun mahsulot.",
+    "image": "goods_images/ditteh_hqHcK3G.jpg",
+    "price": "82444.00",
+    "discount": "0.0",
+    "category": 28
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 44,
+  "fields": {
+    "name": "Kompyuterlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu kompyuterlar uchun mahsulot.",
+    "image": "goods_images/ditteh_XWXqtYG.jpg",
+    "price": "36275.00",
+    "discount": "5.0",
+    "category": 28
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 45,
+  "fields": {
+    "name": "Kompyuterlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu kompyuterlar uchun mahsulot.",
+    "image": "goods_images/ditteh_oX0NGr8.jpg",
+    "price": "88271.00",
+    "discount": "0.0",
+    "category": 28
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 46,
+  "fields": {
+    "name": "Meva-sabzavotlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu meva-sabzavotlar uchun mahsulot.",
+    "image": "goods_images/obrazec_U4TQLqT.jpeg",
+    "price": "19011.00",
+    "discount": "0.0",
+    "category": 2
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 47,
+  "fields": {
+    "name": "Meva-sabzavotlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu meva-sabzavotlar uchun mahsulot.",
+    "image": "goods_images/obrazec_OO790xX.jpeg",
+    "price": "47977.00",
+    "discount": "0.0",
+    "category": 2
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 48,
+  "fields": {
+    "name": "Meva-sabzavotlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu meva-sabzavotlar uchun mahsulot.",
+    "image": "goods_images/obrazec_q1ppDE0.jpeg",
+    "price": "87554.00",
+    "discount": "10.0",
+    "category": 2
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 49,
+  "fields": {
+    "name": "Meva-sabzavotlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu meva-sabzavotlar uchun mahsulot.",
+    "image": "goods_images/obrazec_WtdPdxZ.jpeg",
+    "price": "90880.00",
+    "discount": "5.0",
+    "category": 2
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 50,
+  "fields": {
+    "name": "Meva-sabzavotlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu meva-sabzavotlar uchun mahsulot.",
+    "image": "goods_images/obrazec_3sNw5b8.jpeg",
+    "price": "54348.00",
+    "discount": "0.0",
+    "category": 2
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 51,
+  "fields": {
+    "name": "Muzlatgichlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu muzlatgichlar uchun mahsulot.",
+    "image": "goods_images/ditteh_qpJHflq.jpg",
+    "price": "32595.00",
+    "discount": "15.0",
+    "category": 26
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 52,
+  "fields": {
+    "name": "Muzlatgichlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu muzlatgichlar uchun mahsulot.",
+    "image": "goods_images/ditteh_OfGz4k7.jpg",
+    "price": "46501.00",
+    "discount": "5.0",
+    "category": 26
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 53,
+  "fields": {
+    "name": "Muzlatgichlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu muzlatgichlar uchun mahsulot.",
+    "image": "goods_images/ditteh_PQOrzmj.jpg",
+    "price": "39233.00",
+    "discount": "10.0",
+    "category": 26
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 54,
+  "fields": {
+    "name": "Muzlatgichlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu muzlatgichlar uchun mahsulot.",
+    "image": "goods_images/ditteh_jI4B0MB.jpg",
+    "price": "20696.00",
+    "discount": "10.0",
+    "category": 26
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 55,
+  "fields": {
+    "name": "Muzlatgichlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu muzlatgichlar uchun mahsulot.",
+    "image": "goods_images/ditteh_X8ed2d6.jpg",
+    "price": "48735.00",
+    "discount": "10.0",
+    "category": 26
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 56,
+  "fields": {
+    "name": "Ofis mebellari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu ofis mebellari uchun mahsulot.",
+    "image": "goods_images/mebel.jpeg",
+    "price": "36397.00",
+    "discount": "5.0",
+    "category": 38
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 57,
+  "fields": {
+    "name": "Ofis mebellari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu ofis mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_oVAApru.jpeg",
+    "price": "95889.00",
+    "discount": "0.0",
+    "category": 38
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 58,
+  "fields": {
+    "name": "Ofis mebellari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu ofis mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_oiXlKx6.jpeg",
+    "price": "78014.00",
+    "discount": "0.0",
+    "category": 38
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 59,
+  "fields": {
+    "name": "Ofis mebellari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu ofis mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_NC71TGj.jpeg",
+    "price": "24264.00",
+    "discount": "10.0",
+    "category": 38
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 60,
+  "fields": {
+    "name": "Ofis mebellari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu ofis mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_ALIiTOy.jpeg",
+    "price": "27577.00",
+    "discount": "5.0",
+    "category": 38
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 61,
+  "fields": {
+    "name": "Oshxona buyumlari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu oshxona buyumlari uchun mahsulot.",
+    "image": "goods_images/kuhnya.jpeg",
+    "price": "64332.00",
+    "discount": "0.0",
+    "category": 7
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 62,
+  "fields": {
+    "name": "Oshxona buyumlari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu oshxona buyumlari uchun mahsulot.",
+    "image": "goods_images/kuhnya_9fG3Nps.jpeg",
+    "price": "83241.00",
+    "discount": "5.0",
+    "category": 7
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 63,
+  "fields": {
+    "name": "Oshxona buyumlari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu oshxona buyumlari uchun mahsulot.",
+    "image": "goods_images/kuhnya_uVIGNar.jpeg",
+    "price": "97329.00",
+    "discount": "5.0",
+    "category": 7
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 64,
+  "fields": {
+    "name": "Oshxona buyumlari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu oshxona buyumlari uchun mahsulot.",
+    "image": "goods_images/kuhnya_LUDtJrx.jpeg",
+    "price": "66635.00",
+    "discount": "0.0",
+    "category": 7
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 65,
+  "fields": {
+    "name": "Oshxona buyumlari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu oshxona buyumlari uchun mahsulot.",
+    "image": "goods_images/kuhnya_IV1ojF5.jpeg",
+    "price": "63141.00",
+    "discount": "15.0",
+    "category": 7
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 66,
+  "fields": {
+    "name": "Oshxona mebellari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu oshxona mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_WaA0hrT.jpeg",
+    "price": "82434.00",
+    "discount": "5.0",
+    "category": 37
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 67,
+  "fields": {
+    "name": "Oshxona mebellari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu oshxona mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_LvYAGPJ.jpeg",
+    "price": "58809.00",
+    "discount": "15.0",
+    "category": 37
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 68,
+  "fields": {
+    "name": "Oshxona mebellari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu oshxona mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_gXRD0Xv.jpeg",
+    "price": "52136.00",
+    "discount": "10.0",
+    "category": 37
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 69,
+  "fields": {
+    "name": "Oshxona mebellari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu oshxona mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_IxyBCkc.jpeg",
+    "price": "97243.00",
+    "discount": "0.0",
+    "category": 37
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 70,
+  "fields": {
+    "name": "Oshxona mebellari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu oshxona mebellari uchun mahsulot.",
+    "image": "goods_images/mebel_qCx1kk3.jpeg",
+    "price": "13587.00",
+    "discount": "5.0",
+    "category": 37
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 71,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/detskaya_pRYUxp9.jpeg",
+    "price": "92233.00",
+    "discount": "15.0",
+    "category": 22
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 72,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "",
+    "price": "30878.00",
+    "discount": "0.0",
+    "category": 22
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 73,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/detskaya_FZxOqa1.jpeg",
+    "price": "74612.00",
+    "discount": "5.0",
+    "category": 22
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 74,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/detskaya_xqMPlVh.jpeg",
+    "price": "37067.00",
+    "discount": "15.0",
+    "category": 22
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 75,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/detskaya_g5XHCmU.jpeg",
+    "price": "81095.00",
+    "discount": "15.0",
+    "category": 22
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 76,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/mujskaya_aJjqiYn.jpeg",
+    "price": "37989.00",
+    "discount": "0.0",
+    "category": 17
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 77,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/mujskaya_qXplQ8c.jpeg",
+    "price": "62304.00",
+    "discount": "15.0",
+    "category": 17
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 78,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/mujskaya_94BXmHg.jpeg",
+    "price": "53773.00",
+    "discount": "10.0",
+    "category": 17
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 79,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/mujskaya_CGGqMEs.jpeg",
+    "price": "37816.00",
+    "discount": "0.0",
+    "category": 17
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 80,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/mujskaya_aT5hBqc.jpeg",
+    "price": "86105.00",
+    "discount": "5.0",
+    "category": 17
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 81,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/jenskaya_KYR2oW0.jpg",
+    "price": "52248.00",
+    "discount": "0.0",
+    "category": 12
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 82,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/jenskaya_GLkVdbt.jpg",
+    "price": "26807.00",
+    "discount": "10.0",
+    "category": 12
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 83,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/jenskaya_hcbHTqL.jpg",
+    "price": "71317.00",
+    "discount": "10.0",
+    "category": 12
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 84,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/jenskaya_WEU3XhC.jpg",
+    "price": "84462.00",
+    "discount": "10.0",
+    "category": 12
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 85,
+  "fields": {
+    "name": "Poyafzallar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu poyafzallar uchun mahsulot.",
+    "image": "goods_images/jenskaya_o8VeIF2.jpg",
+    "price": "62977.00",
+    "discount": "10.0",
+    "category": 12
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 86,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_XtbZAzF.jpeg",
+    "price": "47704.00",
+    "discount": "0.0",
+    "category": 16
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 87,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_ZGmNIKJ.jpeg",
+    "price": "85559.00",
+    "discount": "0.0",
+    "category": 16
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 88,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_oQn6uQK.jpeg",
+    "price": "41746.00",
+    "discount": "15.0",
+    "category": 16
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 89,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_tMnFZMx.jpeg",
+    "price": "46531.00",
+    "discount": "0.0",
+    "category": 16
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 90,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_kVRO2hv.jpeg",
+    "price": "96488.00",
+    "discount": "15.0",
+    "category": 16
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 91,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_wP6PKLh.jpg",
+    "price": "42587.00",
+    "discount": "10.0",
+    "category": 11
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 92,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_kAqNjeh.jpg",
+    "price": "72998.00",
+    "discount": "5.0",
+    "category": 11
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 93,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_YyvCpeM.jpg",
+    "price": "24460.00",
+    "discount": "5.0",
+    "category": 11
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 94,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_PiYZCRV.jpg",
+    "price": "91924.00",
+    "discount": "15.0",
+    "category": 11
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 95,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_PhDlIN5.jpg",
+    "price": "37664.00",
+    "discount": "10.0",
+    "category": 11
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 96,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_Hd7Zv1P.jpeg",
+    "price": "75409.00",
+    "discount": "15.0",
+    "category": 21
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 97,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_rhdW2PG.jpeg",
+    "price": "92227.00",
+    "discount": "15.0",
+    "category": 21
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 98,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_rxnIQEX.jpeg",
+    "price": "16270.00",
+    "discount": "15.0",
+    "category": 21
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 99,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_6bpx3Gg.jpeg",
+    "price": "10540.00",
+    "discount": "0.0",
+    "category": 21
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 100,
+  "fields": {
+    "name": "Qishgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu qishgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_Z87FhKC.jpeg",
+    "price": "36851.00",
+    "discount": "0.0",
+    "category": 21
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 101,
+  "fields": {
+    "name": "Quruq qorishmalar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu quruq qorishmalar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_JAdC84q.jpeg",
+    "price": "83864.00",
+    "discount": "0.0",
+    "category": 34
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 102,
+  "fields": {
+    "name": "Quruq qorishmalar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu quruq qorishmalar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_fnIAjjz.jpeg",
+    "price": "50231.00",
+    "discount": "5.0",
+    "category": 34
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 103,
+  "fields": {
+    "name": "Quruq qorishmalar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu quruq qorishmalar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_aGANHt1.jpeg",
+    "price": "73665.00",
+    "discount": "10.0",
+    "category": 34
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 104,
+  "fields": {
+    "name": "Quruq qorishmalar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu quruq qorishmalar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_Rrtc4Pe.jpeg",
+    "price": "36712.00",
+    "discount": "15.0",
+    "category": 34
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 105,
+  "fields": {
+    "name": "Quruq qorishmalar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu quruq qorishmalar uchun mahsulot.",
+    "image": "goods_images/stroymateriali_eW8Jzaw.jpeg",
+    "price": "52065.00",
+    "discount": "0.0",
+    "category": 34
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 106,
+  "fields": {
+    "name": "Shirinliklar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu shirinliklar uchun mahsulot.",
+    "image": "goods_images/obrazec_Ozh9Sy8.jpeg",
+    "price": "31440.00",
+    "discount": "10.0",
+    "category": 3
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 107,
+  "fields": {
+    "name": "Shirinliklar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu shirinliklar uchun mahsulot.",
+    "image": "goods_images/obrazec_9u6Fc9H.jpeg",
+    "price": "77704.00",
+    "discount": "15.0",
+    "category": 3
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 108,
+  "fields": {
+    "name": "Shirinliklar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu shirinliklar uchun mahsulot.",
+    "image": "goods_images/obrazec_MHryVOl.jpeg",
+    "price": "84140.00",
+    "discount": "0.0",
+    "category": 3
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 109,
+  "fields": {
+    "name": "Shirinliklar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu shirinliklar uchun mahsulot.",
+    "image": "goods_images/obrazec_7V01v8Z.jpeg",
+    "price": "53508.00",
+    "discount": "10.0",
+    "category": 3
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 110,
+  "fields": {
+    "name": "Shirinliklar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu shirinliklar uchun mahsulot.",
+    "image": "goods_images/obrazec_86aZ76D.jpeg",
+    "price": "83738.00",
+    "discount": "10.0",
+    "category": 3
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 111,
+  "fields": {
+    "name": "Telefonlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu telefonlar uchun mahsulot.",
+    "image": "goods_images/ditteh_6rxaeiu.jpg",
+    "price": "97836.00",
+    "discount": "15.0",
+    "category": 29
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 112,
+  "fields": {
+    "name": "Telefonlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu telefonlar uchun mahsulot.",
+    "image": "goods_images/ditteh_SGXOHfL.jpg",
+    "price": "92750.00",
+    "discount": "15.0",
+    "category": 29
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 113,
+  "fields": {
+    "name": "Telefonlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu telefonlar uchun mahsulot.",
+    "image": "goods_images/ditteh_a5lCilI.jpg",
+    "price": "75121.00",
+    "discount": "0.0",
+    "category": 29
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 114,
+  "fields": {
+    "name": "Telefonlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu telefonlar uchun mahsulot.",
+    "image": "goods_images/ditteh_SrR9UHn.jpg",
+    "price": "49659.00",
+    "discount": "15.0",
+    "category": 29
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 115,
+  "fields": {
+    "name": "Telefonlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu telefonlar uchun mahsulot.",
+    "image": "goods_images/ditteh_7XwHgAD.jpg",
+    "price": "43815.00",
+    "discount": "10.0",
+    "category": 29
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 116,
+  "fields": {
+    "name": "Televizorlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu televizorlar uchun mahsulot.",
+    "image": "goods_images/ditteh_MkOZ1YG.jpg",
+    "price": "17867.00",
+    "discount": "5.0",
+    "category": 25
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 117,
+  "fields": {
+    "name": "Televizorlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu televizorlar uchun mahsulot.",
+    "image": "goods_images/ditteh_pbQsv0Z.jpg",
+    "price": "44697.00",
+    "discount": "10.0",
+    "category": 25
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 118,
+  "fields": {
+    "name": "Televizorlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu televizorlar uchun mahsulot.",
+    "image": "goods_images/ditteh_chthulA.jpg",
+    "price": "51117.00",
+    "discount": "5.0",
+    "category": 25
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 119,
+  "fields": {
+    "name": "Televizorlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu televizorlar uchun mahsulot.",
+    "image": "goods_images/ditteh_hsOucJM.jpg",
+    "price": "45499.00",
+    "discount": "5.0",
+    "category": 25
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 120,
+  "fields": {
+    "name": "Televizorlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu televizorlar uchun mahsulot.",
+    "image": "goods_images/ditteh_lEqfXhR.jpg",
+    "price": "29975.00",
+    "discount": "10.0",
+    "category": 25
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 121,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari - Mahsulot 1",
+    "slug": null,
+    "description": "Bu uy ro‘zg‘or buyumlari uchun mahsulot.",
+    "image": "goods_images/hoztovari.jpeg",
+    "price": "88104.00",
+    "discount": "0.0",
+    "category": 6
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 122,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari - Mahsulot 2",
+    "slug": null,
+    "description": "Bu uy ro‘zg‘or buyumlari uchun mahsulot.",
+    "image": "goods_images/hoztovari_o1jgGOf.jpeg",
+    "price": "38777.00",
+    "discount": "5.0",
+    "category": 6
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 123,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari - Mahsulot 3",
+    "slug": null,
+    "description": "Bu uy ro‘zg‘or buyumlari uchun mahsulot.",
+    "image": "goods_images/hoztovari_9w6jCUs.jpeg",
+    "price": "66011.00",
+    "discount": "5.0",
+    "category": 6
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 124,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari - Mahsulot 4",
+    "slug": null,
+    "description": "Bu uy ro‘zg‘or buyumlari uchun mahsulot.",
+    "image": "goods_images/hoztovari_Ar9ys2Z.jpeg",
+    "price": "76264.00",
+    "discount": "15.0",
+    "category": 6
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 125,
+  "fields": {
+    "name": "Uy ro‘zg‘or buyumlari - Mahsulot 5",
+    "slug": null,
+    "description": "Bu uy ro‘zg‘or buyumlari uchun mahsulot.",
+    "image": "goods_images/hoztovari_2SfGpOj.jpeg",
+    "price": "32052.00",
+    "discount": "10.0",
+    "category": 6
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 126,
+  "fields": {
+    "name": "Uy va tozalik - Mahsulot 1",
+    "slug": null,
+    "description": "Bu uy va tozalik uchun mahsulot.",
+    "image": "goods_images/bithim.jpg",
+    "price": "41781.00",
+    "discount": "0.0",
+    "category": 8
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 127,
+  "fields": {
+    "name": "Uy va tozalik - Mahsulot 2",
+    "slug": null,
+    "description": "Bu uy va tozalik uchun mahsulot.",
+    "image": "goods_images/bithim_6sABZKK.jpg",
+    "price": "91576.00",
+    "discount": "10.0",
+    "category": 8
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 128,
+  "fields": {
+    "name": "Uy va tozalik - Mahsulot 3",
+    "slug": null,
+    "description": "Bu uy va tozalik uchun mahsulot.",
+    "image": "goods_images/bithim_1gXVWR3.jpg",
+    "price": "14240.00",
+    "discount": "5.0",
+    "category": 8
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 129,
+  "fields": {
+    "name": "Uy va tozalik - Mahsulot 4",
+    "slug": null,
+    "description": "Bu uy va tozalik uchun mahsulot.",
+    "image": "goods_images/bithim_g6Zd2Oy.jpg",
+    "price": "96050.00",
+    "discount": "0.0",
+    "category": 8
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 130,
+  "fields": {
+    "name": "Uy va tozalik - Mahsulot 5",
+    "slug": null,
+    "description": "Bu uy va tozalik uchun mahsulot.",
+    "image": "goods_images/bithim_eCyp6YS.jpg",
+    "price": "14399.00",
+    "discount": "0.0",
+    "category": 8
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 131,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_DrUTDKG.jpg",
+    "price": "54504.00",
+    "discount": "0.0",
+    "category": 10
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 132,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_RkaMNyd.jpg",
+    "price": "89735.00",
+    "discount": "5.0",
+    "category": 10
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 133,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "",
+    "price": "81238.00",
+    "discount": "10.0",
+    "category": 10
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 134,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_3qkbw2y.jpg",
+    "price": "59025.00",
+    "discount": "0.0",
+    "category": 10
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 135,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/jenskaya_chlY4xf.jpg",
+    "price": "69566.00",
+    "discount": "0.0",
+    "category": 10
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 136,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_23Vw5C4.jpeg",
+    "price": "43622.00",
+    "discount": "10.0",
+    "category": 15
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 137,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_GaILPGU.jpeg",
+    "price": "93543.00",
+    "discount": "0.0",
+    "category": 15
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 138,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_b40rP8F.jpeg",
+    "price": "11808.00",
+    "discount": "15.0",
+    "category": 15
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 139,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_HnZTRQ7.jpeg",
+    "price": "32752.00",
+    "discount": "0.0",
+    "category": 15
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 140,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/mujskaya_kQfazrC.jpeg",
+    "price": "38033.00",
+    "discount": "0.0",
+    "category": 15
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 141,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_K714leV.jpeg",
+    "price": "23507.00",
+    "discount": "15.0",
+    "category": 20
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 142,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_paM79ah.jpeg",
+    "price": "73784.00",
+    "discount": "15.0",
+    "category": 20
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 143,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_OnWE9ze.jpeg",
+    "price": "77518.00",
+    "discount": "15.0",
+    "category": 20
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 144,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_79VlZqm.jpeg",
+    "price": "44948.00",
+    "discount": "0.0",
+    "category": 20
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 145,
+  "fields": {
+    "name": "Yozgi kiyimlar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu yozgi kiyimlar uchun mahsulot.",
+    "image": "goods_images/detskaya_dtwQeK3.jpeg",
+    "price": "96167.00",
+    "discount": "0.0",
+    "category": 20
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 146,
+  "fields": {
+    "name": "Yumshoq mebellar - Mahsulot 1",
+    "slug": null,
+    "description": "Bu yumshoq mebellar uchun mahsulot.",
+    "image": "goods_images/mebel_KC0X5yg.jpeg",
+    "price": "84514.00",
+    "discount": "15.0",
+    "category": 36
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 147,
+  "fields": {
+    "name": "Yumshoq mebellar - Mahsulot 2",
+    "slug": null,
+    "description": "Bu yumshoq mebellar uchun mahsulot.",
+    "image": "goods_images/mebel_kYqQ1Eq.jpeg",
+    "price": "81148.00",
+    "discount": "5.0",
+    "category": 36
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 148,
+  "fields": {
+    "name": "Yumshoq mebellar - Mahsulot 3",
+    "slug": null,
+    "description": "Bu yumshoq mebellar uchun mahsulot.",
+    "image": "goods_images/mebel_7ai7qoW.jpeg",
+    "price": "19627.00",
+    "discount": "5.0",
+    "category": 36
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 149,
+  "fields": {
+    "name": "Yumshoq mebellar - Mahsulot 4",
+    "slug": null,
+    "description": "Bu yumshoq mebellar uchun mahsulot.",
+    "image": "goods_images/mebel_CVxwGsM.jpeg",
+    "price": "49581.00",
+    "discount": "10.0",
+    "category": 36
+  }
+},
+{
+  "model": "goods.products",
+  "pk": 150,
+  "fields": {
+    "name": "Yumshoq mebellar - Mahsulot 5",
+    "slug": null,
+    "description": "Bu yumshoq mebellar uchun mahsulot.",
+    "image": "goods_images/mebel_jt87anc.jpeg",
+    "price": "85920.00",
+    "discount": "5.0",
+    "category": 36
+  }
+}
+]

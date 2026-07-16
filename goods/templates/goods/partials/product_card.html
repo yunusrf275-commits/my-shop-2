@@ -1,44 +1,99 @@
 
 {% load static %}
 
-<div class="col">
-    <div class="card h-100 d-flex flex-column border-primary rounded custom-shadow" style="min-height: 100%;">
-      <a href="{% url 'goods:product_detail' pk=product.pk %}">
-        <div style="height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-          {% if product.image %}
-            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
-                 style="max-height: 100%; max-width: 100%; object-fit: contain;">
-          {% else %}
-            <img src="{% static 'deps1/images/Not found image.png' %}" class="card-img-top" alt="..."
-                 style="max-height: 100%; max-width: 100%; object-fit: contain;">
-          {% endif %}
-        </div>
-      </a>
-      <div class="card-body d-flex flex-column" style="font-size: 0.9rem;">
-        <h6 class="card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h6>
-        <p class="card-text" style="max-height: 3em; overflow: hidden;">
-          {{ product.description|truncatewords:10 }}
-        </p>
-      </div>
-      <div class="card-footer text-center mt-auto border-top-0 pt-0">
-        {% if product.discount %}
-          <div>
-            <span class="text-muted" style="text-decoration: line-through;">{{ product.price }}</span><br>
-            <strong class="text-danger">{{ product.discounted_price|floatformat:2 }} sum</strong>
-          </div>
+<div class="col-md-4 col-sm-6 col-6 mb-4">  {% comment %} <div class="col-md-4 col-sm-6 col-6 mb-4"> v dva ryada {% endcomment %}
+  <div class="card h-100 shadow-sm border-0 rounded-4">
+    <a href="{% url 'goods:product_detail' pk=product.pk %}" class="text-decoration-none">
+      <div class="position-relative overflow-hidden rounded-top-4" style="height: 220px; background-color: #f8f9fa;">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" class="w-100 h-100 object-fit-contain p-3" alt="{{ product.name }}">
         {% else %}
-          <div><strong class="text-danger">{{ product.price|floatformat:2 }} sum</strong></div>
+          <img src="{% static 'deps1/images/Not found image.png' %}" class="w-100 h-100 object-fit-contain p-3" alt="...">
         {% endif %}
-        <div><strong class="text-dark">id: {{ product.id }}</strong></div>
-        <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">
-          korzinaga
-        </button>
         {% if product.discount %}
-          <div class="d-flex justify-content-center mt-2">
-            <span class="badge bg-warning text-dark">{{ product.discount }}%</span>
-          </div>
+          <span class="badge bg-danger position-absolute top-0 end-0 m-2">
+            -{{ product.discount }}%
+          </span>
         {% endif %}
+      </div>
+    </a>
+
+    <div class="card-body d-flex flex-column justify-content-between">
+      <h6 class="card-title text-dark fw-semibold text-truncate" title="{{ product.name }}">
+        {{ product.name }}
+      </h6>
+      <p class="card-text text-muted small mb-2" style="max-height: 3.5em; overflow: hidden;">
+        {{ product.description|truncatewords:12 }}
+      </p>
+    </div>
+
+    <div class="card-footer bg-white border-0">
+      {% if product.discount %}
+        <div class="mb-2 text-center">
+          <span class="text-muted text-decoration-line-through small me-1">{{ product.price }}</span>
+          <strong class="text-danger">{{ product.discounted_price|floatformat:2 }} сум</strong>
+        </div>
+      {% else %}
+        <div class="mb-2 text-center">
+          <strong class="text-primary">{{ product.price|floatformat:2 }} сум</strong>
+        </div>
+      {% endif %}
+
+      <div class="text-center">
+        <div><strong class="text-dark">id: {{ product.id }}</strong></div>
+        <button class="btn btn-outline-primary w-100 btn-sm rounded-pill add-to-cart-btn"
+                data-product-id="{{ product.id }}">
+          В корзину
+        </button>
       </div>
     </div>
   </div>
-  
+</div>
+
+<style>
+.card:hover {
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+</style>
+
+<!--<div class="col">-->
+<!--    <div class="card h-100 d-flex flex-column border-primary rounded custom-shadow" style="min-height: 100%;">-->
+<!--      <a href="{% url 'goods:product_detail' pk=product.pk %}">-->
+<!--        <div style="height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center;">-->
+<!--          {% if product.image %}-->
+<!--            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"-->
+<!--                 style="max-height: 100%; max-width: 100%; object-fit: contain;">-->
+<!--          {% else %}-->
+<!--            <img src="{% static 'deps1/images/Not found image.png' %}" class="card-img-top" alt="..."-->
+<!--                 style="max-height: 100%; max-width: 100%; object-fit: contain;">-->
+<!--          {% endif %}-->
+<!--        </div>-->
+<!--      </a>-->
+<!--      <div class="card-body d-flex flex-column" style="font-size: 0.9rem;">-->
+<!--        <h6 class="card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h6>-->
+<!--        <p class="card-text" style="max-height: 3em; overflow: hidden;">-->
+<!--          {{ product.description|truncatewords:10 }}-->
+<!--        </p>-->
+<!--      </div>-->
+<!--      <div class="card-footer text-center mt-auto border-top-0 pt-0">-->
+<!--        {% if product.discount %}-->
+<!--          <div>-->
+<!--            <span class="text-muted" style="text-decoration: line-through;">{{ product.price }}</span><br>-->
+<!--            <strong class="text-danger">{{ product.discounted_price|floatformat:2 }} sum</strong>-->
+<!--          </div>-->
+<!--        {% else %}-->
+<!--          <div><strong class="text-danger">{{ product.price|floatformat:2 }} sum</strong></div>-->
+<!--        {% endif %}-->
+<!--        <div><strong class="text-dark">id: {{ product.id }}</strong></div>-->
+<!--        <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">-->
+<!--          korzinaga-->
+<!--        </button>-->
+<!--        {% if product.discount %}-->
+<!--          <div class="d-flex justify-content-center mt-2">-->
+<!--            <span class="badge bg-warning text-dark">{{ product.discount }}%</span>-->
+<!--          </div>-->
+<!--        {% endif %}-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->

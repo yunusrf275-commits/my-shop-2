@@ -40,7 +40,7 @@ def goods(request):
 
     paginator = Paginator(products, 20)
     page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number) 
+    page_obj = paginator.get_page(page_number)
     #categories = Categories.objects.filter(parent__isnull=True)
     categories = Categories.objects.filter(parent__isnull=True).prefetch_related('subcategories','subcategories__subcategories')
 
@@ -49,7 +49,7 @@ def goods(request):
         'categories': categories,
         'title': 'glavnaya'
     }
-    
+
 
     return render (request, 'goods/index.html', context)
 
