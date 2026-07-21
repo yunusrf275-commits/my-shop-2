@@ -1,6 +1,4 @@
-
 #import re
-import requests
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from goods.models import Products
@@ -9,6 +7,7 @@ from .utils import get_or_create_cart
 from .telegram import send_telegram_message
 from django.http import JsonResponse
 from .forms import CheckoutForm
+from django.views.decorators.http import require_POST
 
 
 
@@ -26,6 +25,7 @@ def view_cart(request):
     })
 
 
+@require_POST
 def add_to_cart(request, product_id):
     cart = get_or_create_cart(request)
     product = get_object_or_404(Products, id=product_id)
@@ -36,16 +36,18 @@ def add_to_cart(request, product_id):
     return redirect('cart:view_cart')
 
 
+@require_POST
 def remove_from_cart(request, item_id):
     item = get_object_or_404(CartItem, id=item_id)
     item.delete()
-    messages.success(request, "Товар удалён из корзины.")
+    messages.success(request, "Mahsulot savatdan o`chirildi.")
     storage = messages.get_messages(request)
     for _ in storage:
         pass
     return redirect('cart:view_cart')
 
 
+@require_POST
 def update_quantity(request, item_id, action):
     item = get_object_or_404(CartItem, id=item_id)
     if action == 'increase':
@@ -54,33 +56,6 @@ def update_quantity(request, item_id, action):
         item.quantity -= 1
     item.save()
     return redirect('cart:view_cart')
-
-def get_geolocation(ip):
-    try:
-        response = requests.get(f'https://ipapi.co/{ip}/json/')
-        data = response.json()
-        return f"{data.get('city')}, {data.get('region')}, {data.get('country_name')}"
-    except:
-        return "Geolokatsiya aniqlanmadi"
-
-def get_geolocation_by_ip(request):
-    ip = request.META.get('HTTP_X_FORWARDED_FOR')
-    if ip:
-        ip = ip.split(',')[0]
-    else:
-        ip = request.META.get('REMOTE_ADDR')
-
-    try:
-        response = requests.get(f'https://ipapi.co/{ip}/json/', timeout=3)
-        data = response.json()
-        city = data.get('city', '')
-        region = data.get('region', '')
-        country = data.get('country_name', '')
-        if city or region or country:
-            return f"{city}, {region}, {country}"
-        return "Geolokatsiya aniqlanmadi"
-    except:
-        return "Geolokatsiya aniqlanmadi"
 
 def checkout(request):
     cart = get_or_create_cart(request)
@@ -106,9 +81,6 @@ def checkout(request):
             message += f"\n<b>Способ оплаты:</b> {payment_method}"
             if comment:
                 message += f"\n<b>Izoh:</b> {comment}"
-            ip = get_geolocation(request)
-            location = get_geolocation(ip)
-            message += f"\n<b>Geolokatsiya:</b> {location}"
             print("Telegram success:")
 
 

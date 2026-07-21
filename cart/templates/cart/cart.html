@@ -1,6 +1,3 @@
-
-
-
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
@@ -9,12 +6,13 @@
     <h3 class="mb-4">Sizni xaridlaringiz</h3>
 
     {% if items %}
+      <div class="cart-card-2525">
 
         <!-- Вариант для компьютеров и планшетов -->
         <div class="d-none d-md-block">
             <div class="table-responsive">
-                <table class="table align-middle text-nowrap">
-                    <thead class="table-dark">
+                <table class="table align-middle text-nowrap cart-table-2525">
+                    <thead>
                         <tr>
                             <th>Xaridingiz</th>
                             <th class="text-center">Soni</th>
@@ -39,27 +37,29 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center align-items-center gap-2">
-                                        <a href="{% url 'cart:update_quantity' item.id 'decrease' %}" class="btn btn-sm btn-outline-secondary">−</a>
+                                        <form method="post" action="{% url 'cart:update_quantity' item.id 'decrease' %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="qty-btn-2525">−</button>
+                                        </form>
                                         <span>{{ item.quantity }}</span>
-                                        <a href="{% url 'cart:update_quantity' item.id 'increase' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                                        <form method="post" action="{% url 'cart:update_quantity' item.id 'increase' %}" class="d-inline">
+                                            {% csrf_token %}
+                                            <button type="submit" class="qty-btn-2525">+</button>
+                                        </form>
                                     </div>
                                 </td>
                                 <td class="text-end small">{{ item.product.id }}</td>
                                 <td class="text-end small">{{ item.product.price|floatformat:2 }} сум</td>
                                 <td class="text-end small">{{ item.total_price|floatformat:2 }} сум</td>
                                 <td class="text-center">
-                                    <a href="{% url 'cart:remove' item.id %}" class="btn btn-sm btn-danger">U`chirish</a>
+                                    <form method="post" action="{% url 'cart:remove' item.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="remove-btn-2525">U`chirish</button>
+                                    </form>
                                 </td>
                             </tr>
                         {% endfor %}
                     </tbody>
-                    <tfoot>
-                        <tr>
-                            <th colspan="4" class="text-end">Xaridlar narxi:</th>
-                            <th class="text-end">{{ total|floatformat:2 }} сум</th>
-                            <th></th>
-                        </tr>
-                    </tfoot>
                 </table>
             </div>
         </div>
@@ -67,8 +67,7 @@
         <!-- Вариант для телефонов -->
         <div class="d-md-none">
             {% for item in items %}
-                <div class="card mb-3">
-                    <div class="card-body">
+                <div class="cart-item-mobile-2525">
                         <div class="d-flex align-items-center">
                             {% if item.product.image %}
                                 <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
@@ -85,21 +84,30 @@
                             </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mt-3">
-                            <div class="btn-group">
-                                <a href="{% url 'cart:update_quantity' item.id 'decrease' %}" class="btn btn-sm btn-outline-secondary">−</a>
+                            <div class="d-flex align-items-center gap-2">
+                                <form method="post" action="{% url 'cart:update_quantity' item.id 'decrease' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="qty-btn-2525">−</button>
+                                </form>
                                 <span class="px-2">{{ item.quantity }}</span>
-                                <a href="{% url 'cart:update_quantity' item.id 'increase' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                                <form method="post" action="{% url 'cart:update_quantity' item.id 'increase' %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="qty-btn-2525">+</button>
+                                </form>
                             </div>
 
-                            <a href="{% url 'cart:remove' item.id %}" class="btn btn-sm btn-danger">U`chirish</a>
+                            <form method="post" action="{% url 'cart:remove' item.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-btn-2525">U`chirish</button>
+                            </form>
                         </div>
-                    </div>
                 </div>
             {% endfor %}
+        </div>
 
-            <div class="text-end fw-bold mb-3">
-                Xaridlar narxi: {{ total|floatformat:2 }} сум
-            </div>
+        <div class="cart-total-2525">
+            <span class="cart-total-label">Xaridlar narxi</span>
+            <span class="cart-total-value">{{ total|floatformat:2 }} сум</span>
         </div>
 
         <!-- Форма оформления заказа -->
@@ -108,17 +116,17 @@
             <div class="mb-3">
                 <label class="form-label fw-bold">Tolov turini tanlang(Albatta)</label>
                 <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                  <input type="radio" class="btn-check" name="payment_method" id="pm1" value="Картой" autocomplete="off" required>
-                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm1">Karta orqali</label>
+                  <input type="radio" class="btn-check" name="payment_method" id="pm1" value="Karta orqali" autocomplete="off" required>
+                  <label class="btn payment-option-2525 w-100 w-md-auto" for="pm1">Karta orqali</label>
 
-                  <input type="radio" class="btn-check" name="payment_method" id="pm2" value="Наличные" autocomplete="off">
-                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm2">Klik orqali</label>
+                  <input type="radio" class="btn-check" name="payment_method" id="pm2" value="Naqd pul" autocomplete="off">
+                  <label class="btn payment-option-2525 w-100 w-md-auto" for="pm2">Klik orqali</label>
 
-                  <input type="radio" class="btn-check" name="payment_method" id="pm3" value="QR-код" autocomplete="off">
-                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm3">QR-orqali</label>
+                  <input type="radio" class="btn-check" name="payment_method" id="pm3" value="QR-kod orqali" autocomplete="off">
+                  <label class="btn payment-option-2525 w-100 w-md-auto" for="pm3">QR-orqali</label>
 
-                  <input type="radio" class="btn-check" name="payment_method" id="pm4" value="Другое" autocomplete="off">
-                  <label class="btn btn-outline-primary w-100 w-md-auto" for="pm4">Etkazib berilganda tu`layman</label>
+                  <input type="radio" class="btn-check" name="payment_method" id="pm4" value="Yetkazib berishda" autocomplete="off">
+                  <label class="btn payment-option-2525 w-100 w-md-auto" for="pm4">Etkazib berilganda tu`layman</label>
                 </div>
                 <!-- Телефон -->
                 <div class="mb-3">
@@ -134,11 +142,17 @@
                     {{ form.comment.errors }}
                 </div>
 
-            <button type="submit" class="btn btn-success w-100 w-md-auto">Buyurtmani juhatish</button>
+            <p class="text-muted small mb-2">
+                Buyurtma bergan holda, siz telefon raqamingizni faqat shu buyurtma bilan bog'liq holda
+                (yetkazib berish va to'lovni kelishish uchun) ishlatishimizga rozilik bildirasiz.
+                Raqamingiz uchinchi shaxslarga berilmaydi.
+            </p>
+
+            <button type="submit" class="btn btn-brand-2525 w-100 w-md-auto">Buyurtmani juhatish</button>
         </form>
-        <p> Xaridingiz uchun raxmat.</p>
+        <p class="text-muted small mt-3 mb-0"> Xaridingiz uchun raxmat.</p>
 
-
+      </div>
 
     {% else %}
         <p class="text-muted">Karzinangiz bu`sh xaridingiz ucun raxmat</p>
@@ -146,4 +160,3 @@
 </div>
 
 {% endblock %}
-

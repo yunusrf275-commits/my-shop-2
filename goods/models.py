@@ -77,6 +77,12 @@ class Products(models.Model):
     def __str__(self):
         return self.name
 
+    # def total_images_count(self):
+    #     count = self.images.count()
+    #     if self.image:
+    #         count += 1
+    #     return count
+
 
 class Productimage(models.Model):
     product = models.ForeignKey(Products,related_name="images",on_delete=models.CASCADE)

@@ -47,7 +47,7 @@ def goods(request):
     context ={
         'page_obj': page_obj,
         'categories': categories,
-        'title': 'glavnaya'
+        'title': 'Bosh sahifa'
     }
 
 
@@ -209,7 +209,7 @@ def search(request):
     return render(request, 'goods/search_results.html', {
         'query': query,
         'results': results,
-        'title': f'Поиск: {query}'
+        'title': f'Qidiruv: {query}'
     })
 
 

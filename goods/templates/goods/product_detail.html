@@ -1,98 +1,105 @@
-
-
 {% extends 'base.html' %}
 {% load static %}
 
 {% block content %}
 <div class="container mt-4">
-    <h1 class="text-center">{{ product_det.name }}</h1>
 
-    {# Проверка наличия изображений #}
+    {# Rasmlar mavjudligini tekshirish #}
     {% with main_image=product_det.image additional_images=product_det.images.all %}
     {% if main_image or additional_images %}
-    <!-- Карусель будет показана только если есть хотя бы одно изображение -->
-    <div id="productCarousel" class="carousel slide" data-bs-wrap="true">
-        <!-- Индикаторы -->
+    <!-- Karusel faqat kamida bitta rasm bo`lsa ko`rsatiladi -->
+    <div id="productCarousel" class="carousel slide product-detail-carousel-2525 mb-4" data-bs-wrap="true">
+        <!-- Indikatorlar -->
         <div class="carousel-indicators">
             {% if main_image %}
-                <!-- Основное изображение + дополнительные -->
-                <button type="button" data-bs-target="#productCarousel" 
-                        data-bs-slide-to="0" class="active" 
+                <!-- Asosiy rasm + qo`shimchalar -->
+                <button type="button" data-bs-target="#productCarousel"
+                        data-bs-slide-to="0" class="active"
                         aria-current="true" aria-label="Slide 1"></button>
-                
+
                 {% for img in additional_images %}
-                    <button type="button" data-bs-target="#productCarousel" 
-                            data-bs-slide-to="{{ forloop.counter }}" 
+                    <button type="button" data-bs-target="#productCarousel"
+                            data-bs-slide-to="{{ forloop.counter }}"
                             aria-label="Slide {{ forloop.counter|add:1 }}"></button>
                 {% endfor %}
             {% else %}
-                <!-- Только дополнительные изображения -->
+                <!-- Faqat qo`shimcha rasmlar -->
                 {% for img in additional_images %}
-                    <button type="button" data-bs-target="#productCarousel" 
-                            data-bs-slide-to="{{ forloop.counter0 }}" 
-                            {% if forloop.first %}class="active"{% endif %} 
+                    <button type="button" data-bs-target="#productCarousel"
+                            data-bs-slide-to="{{ forloop.counter0 }}"
+                            {% if forloop.first %}class="active"{% endif %}
                             aria-label="Slide {{ forloop.counter }}"></button>
                 {% endfor %}
             {% endif %}
         </div>
 
-        <!-- Слайды -->
+        <!-- Slaydlar -->
         <div class="carousel-inner">
             {% if main_image %}
                 <div class="carousel-item active">
-                    <img src="{{ main_image.url }}" 
-                         class="d-block w-100 carousel-image" 
-                         alt="Основное изображение товара"
+                    <img src="{{ main_image.url }}"
+                         class="d-block w-100 carousel-image"
+                         alt="Mahsulotning asosiy rasmi"
                          onerror="this.src='{% static 'images/placeholder.png' %}'">
                 </div>
             {% endif %}
-            
+
             {% for img in additional_images %}
                 <div class="carousel-item {% if not main_image and forloop.first %}active{% endif %}">
-                    <img src="{{ img.image.url }}" 
-                         class="d-block w-100 carousel-image" 
-                         alt="Дополнительное изображение {{ forloop.counter }}"
+                    <img src="{{ img.image.url }}"
+                         class="d-block w-100 carousel-image"
+                         alt="Qo`shimcha rasm {{ forloop.counter }}"
                          onerror="this.src='{% static 'images/placeholder.png' %}'">
                 </div>
             {% endfor %}
         </div>
-      
 
-        <!-- Кнопки навигации -->
+
+        <!-- Navigatsiya tugmalari -->
         {% if additional_images|length > 0 or main_image and additional_images %}
         <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
             <span class="carousel-control-prev-icon bg-black" aria-hidden="true"></span>
-            <span class="visually-hidden">Назад</span>
+            <span class="visually-hidden">Orqaga</span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
             <span class="carousel-control-next-icon bg-black" aria-hidden="true"></span>
-            <span class="visually-hidden">Вперёд</span>
+            <span class="visually-hidden">Oldinga</span>
         </button>
         {% endif %}
     </div>
     {% else %}
-    <!-- Заглушка если нет изображений -->
-    <div class="text-center border py-5">
-        <img src="{% static 'images/placeholder.png' %}" 
-             alt="Нет изображения" 
+    <!-- Rasm bo`lmasa ko`rsatiladigan belgi -->
+    <div class="text-center product-detail-carousel-2525 py-5 mb-4">
+        <img src="{% static 'images/placeholder.png' %}"
+             alt="Rasm yo`q"
              class="img-fluid"
              style="max-height: 400px">
     </div>
     {% endif %}
     {% endwith %}
 
-    <div class="mt-4">
-        <h5>Описание:</h5>
-        <p>{{ product_det.description|default:"Описание отсутствует" }}</p>
-        
-        <h5>Цена:</h5>
-        <p>{{ product_det.price|default:"0" }} сум</p>
-        <p>id: {{ product_det.id }} </p>
-        <button class="btn btn-sm btn-primary add-to-cart-btn" data-product-id="{{product_det.id }}">
-            korzinaga
+    <div class="product-detail-card-2525">
+        <h1 class="product-detail-name-2525 mb-3">{{ product_det.name }}</h1>
+
+        {% if product_det.discount %}
+            <div class="product-detail-price-row">
+                <span class="product-detail-discount-badge">-{{ product_det.discount }}%</span>
+                <span class="product-detail-price-current discounted">{{ product_det.discounted_price|floatformat:2 }} сум</span>
+                <span class="product-detail-price-old">{{ product_det.price|floatformat:2 }} сум</span>
+            </div>
+        {% else %}
+            <div class="product-detail-price-row">
+                <span class="product-detail-price-current">{{ product_det.price|default:"0"|floatformat:2 }} сум</span>
+            </div>
+        {% endif %}
+
+        <div class="product-detail-label-2525">Tavsif</div>
+        <p class="product-detail-desc-2525">{{ product_det.description|default:"Tavsif yo`q" }}</p>
+
+        <button class="btn btn-brand-2525 add-to-cart-btn" data-product-id="{{product_det.id }}">
+            Savatga qo`shish
         </button>
-        
-   </div>
+    </div>
 </div>
 
 <script>
@@ -117,4 +124,3 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 </style>
 {% endblock %}
-
